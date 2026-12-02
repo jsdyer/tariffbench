@@ -86,7 +86,7 @@ At the {escape(tariff['name'])} standard residential energy rate of {energy * 10
 The device runs for 24 hours each day. Its 0.060 kW × 24 × 30 adds 43.2 kWh, bringing the household to 643.2 kWh.</p>
 <div class="example-table" tabindex="0"><table><caption>Estimated CAD, before tax and surcharges</caption>
 <thead><tr><th scope="col">Service</th><th scope="col">Basic charge</th><th scope="col">600 kWh</th><th scope="col">643.2 kWh</th></tr></thead>
-<tbody>{rows}</tbody></table></div><p>Multiply kWh by the energy rate, then add the basic charge once. A new device on the same service adds energy cost only.</p>
+<tbody>{rows}</tbody></table></div><p>Multiply kWh by the energy rate, then add the basic charge once. A new device on the same service adds energy cost only. Each displayed amount is rounded separately to cents. Subtracting two displayed bills can differ by one cent from the rounded device cost.</p>
 <p><a href="../?region={key}#calculator">Open this example in the calculator</a> to change billing days, billed months, household use or device power.</p></section>
 <section class="card"><h2>Which accounts does this cover?</h2><p>{scope}</p>
 <p>Rate effective {tariff['effective_from']}. Source reviewed {tariff['reviewed_at']}. This reference edition runs through {rates['valid_through']}.</p>
