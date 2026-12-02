@@ -1,14 +1,16 @@
 {
   "id": "tariffbench",
   "title": "Tariff Bench",
-  "description": "Estimate device electricity costs and compare BC Hydro plans or Nova Scotia Power standard rates.",
+  "description": "Estimate the electricity cost of appliances and devices with BC Hydro, Manitoba Hydro, SaskPower or Nova Scotia Power rates.",
   "category": "money",
   "tags": [
     "electricity",
     "energy",
     "British Columbia",
     "Nova Scotia",
-    "calculator"
+    "calculator",
+    "Manitoba",
+    "Saskatchewan"
   ],
   "icon": "wallet",
   "url": "/tariffbench/",
@@ -17,7 +19,17 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Private device and household inputs with manually reviewed BC Hydro and Nova Scotia Power residential tariffs, effective April/May 2026; reviewed November 24, 2026. Monthly ENERGY STAR Canadian-market appliance model snapshots provide rated annual kWh.",
+    "detail": "Manually reviewed utility tariffs in four provinces. ENERGY STAR Canadian-market refrigeration ratings are checked monthly. Household inputs stay in the browser.",
     "cadence": "Monthly appliance checks; tariffs reviewed manually"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "manitoba-hydro-electricity-cost/",
+      "title": "Manitoba Hydro residential electricity bill example"
+    },
+    {
+      "path": "saskpower-electricity-cost/",
+      "title": "SaskPower residential electricity bill example"
+    }
+  ]
 }

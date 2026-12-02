@@ -2,11 +2,10 @@
 
 [Open the electricity cost calculator](https://coolcode.ca/tariffbench/).
 
-Estimate how much your NAS, desktop, heater or other device adds to the household electricity bill. Compare BC Hydro tiered and flat residential service, with optional time-of-day overlays, or calculate Nova Scotia Power standard residential service. No account, API key, file upload or installation is required.
+Estimate how much your NAS, desktop, heater or other device adds to the household electricity bill. Compare BC Hydro tiered and flat residential service, with optional time-of-day overlays, or calculate Manitoba Hydro, SaskPower and Nova Scotia Power standard residential service. No account, API key, file upload or installation is required.
 
 <!-- coolcode:guide -->
-Enter actual billing days and the household kWh **excluding** the devices in your scenario. Add arbitrary devices with average watts, hours per day and quantity. Tariff Bench calculates total bills and the extra cost of all devices together, sharing the household's BC tier threshold rather than giving each device a new lower tier. BC time-of-day estimates use separate energy shares for household and added-device loads; check eligibility with BC Hydro before switching. NS standard service uses its published combined energy rate and your actual number of billed months. Rates were manually reviewed November 24, 2026, with effective dates shown on the page; this reference edition ends December 31, 2026. Tax defaults to zero; an optional simple percentage does not reproduce all tax/rebate rules. Save on your device only when requested, download/open scenario JSON or export CSV results. No inputs leave the browser. NS time-of-day equipment tariffs and enrollment-limited pilots are outside this calculator's coverage.
-Search the Canadian-market ENERGY STAR refrigeration catalogue by brand or model and add its rated annual energy use to the same household scenario. Catalogue capture dates are separate from manually reviewed tariff dates.
+Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check.
 <!-- /coolcode:guide -->
 
 ## Rate edition and calculations
@@ -19,16 +18,20 @@ Search the Canadian-market ENERGY STAR refrigeration catalogue by brand or model
 | BC Hydro flat (RS 1151) | April 1, 2026 | $0.1270/kWh and $0.25/day basic charge |
 | BC riders (RS 1901 / 1904) | April 1, 2026 | −1.5% deferral rider and 0% trade income rider on base energy plus basic charge |
 | BC time of day (RS 2101) | July 1, 2026 | −$0.05/kWh overnight (23:00–07:00), +$0.05/kWh at peak (16:00–21:00), daily in utility local time; other hours unchanged |
+| Manitoba Hydro standard residential | January 1, 2026 | $0.09970/kWh; $9.84/month at or below 200 A or $19.68/month above 200 A |
+| SaskPower standard residential (E01/E03) | February 1, 2026 | $0.15476/kWh; $31.16/month; municipal surcharges excluded |
 | NS standard residential | May 1, 2026 | Published combined customer energy rate $0.19128/kWh; $20.08 per billed month |
 
 **BC riders exclude RS 2101 adjustments**, as specified in the electric tariff. NS's published combined energy price includes its listed fuel, operational and efficiency charges. The raw energy line in the tariff book is a different figure; do not substitute it without accounting for applicable riders, or add riders a second time to the combined price.
+
+The [Manitoba Hydro example](https://coolcode.ca/tariffbench/manitoba-hydro-electricity-cost/) and [SaskPower example](https://coolcode.ca/tariffbench/saskpower-electricity-cost/) calculate 600 kWh plus a 60 W device for 30 days. Use the matching service on your utility bill. Manitoba seasonal and diesel-zone service and Saskatchewan diesel, farm, bulk and other utility rates are outside this edition. The worked examples are generated from the same reviewed tariff fields used by the calculator.
 
 Official sources are linked in `web/rates.json` and in the tool: [BC electric tariff](https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/tariff-filings/electric-tariff/bchydro-electric-tariff.pdf), [NS standard rates](https://www.nspower.ca/your-home/residential-rates/standard-residential-service-rate), and [NS tariff book](https://www.nspower.ca/docs/default-source/regulatory/tariff-book-2026.pdf).
 
 - Device kWh = watts ÷ 1000 × daily hours × quantity × billing days. A nameplate is not an average draw; use measurements for cycling loads and distinguish UPS overhead from its downstream devices.
 - Added-device cost = whole-house bill with devices − whole-house bill without devices. Fixed charges occur once; devices share one tier. This estimates a change to the household bill, not a standalone service account for each device.
 - Time-of-day percentages describe energy, not simply hours. Defaults illustrate constant use across 24 hours. Changes to these shares do not change overall kWh.
-- Annualized results apply the same daily use for 365 days, 365 BC daily charges or 12 NS monthly charges, at the displayed rate edition. They are not a future-rate or seasonal-use forecast.
+- Annualized results apply the same daily use for 365 days, 365 BC daily charges or 12 MB, SK or NS monthly charges, at the displayed rate edition. They are not a future-rate or seasonal-use forecast.
 - BC tier/flat crossover includes the fixed-charge difference; identical time-of-day adjustments cancel in that comparison.
 - All amounts are CAD. Currency is rounded for display only. Taxes are excluded unless the visitor supplies a simple effective percentage. No tax rate, provincial rebate, special charge, credit or payment adjustment is inferred.
 - Use actual utility billing periods. Split estimates at tariff change dates. NS billing months are entered separately from days, including fractional months if applicable to the actual bill.

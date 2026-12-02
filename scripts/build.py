@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from decimal import Decimal
 from html import escape
 import json
 from pathlib import Path
@@ -7,6 +8,7 @@ import re
 import shutil
 import tempfile
 from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 
 from search_metadata import add_search_metadata
 
@@ -17,7 +19,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or not required <= set(tool) <= required | {"use_cases"}:
         raise ValueError("tool.json has missing or unknown fields")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
@@ -40,6 +42,59 @@ def metadata(root=ROOT):
     if source.scheme != "https" or not source.hostname or source.username is not None or any(c.isspace() for c in tool["source"]) or "\\" in tool["source"]:
         raise ValueError("source must be an HTTPS URL without credentials or whitespace")
     return tool
+
+
+def write_prairie_examples(stage, tool, on_coolcode):
+    rates = json.loads((stage / 'rates.json').read_text())
+    origin = 'https://coolcode.ca' + tool['url']
+    sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin
+    for key in ('mb', 'sk'):
+        tariff = rates[key]
+        slug = tariff['slug']
+        if not SLUG.fullmatch(slug):
+            raise ValueError('Invalid example path')
+        folder = stage / slug
+        folder.mkdir()
+        url = origin + slug + '/'
+        title = tariff['name'] + ' residential electricity bill and device cost'
+        energy = Decimal(str(tariff['energy']))
+        monthly = Decimal(str(tariff['fixed_per_month']))
+        added = Decimal('43.2')
+        baseline = Decimal(600)
+        fees = [('E01 city, town, village or E03 rural', monthly)]
+        if 'fixed_over_200_amps' in tariff:
+            fees = [('Up to and including 200 A', monthly),
+                    ('Over 200 A', Decimal(str(tariff['fixed_over_200_amps'])))]
+        rows = ''.join(f'<tr><th scope="row">{label}</th><td>${fixed:.2f}</td>'
+                       f'<td>${baseline * energy + fixed:.2f}</td>'
+                       f'<td>${(baseline + added) * energy + fixed:.2f}</td></tr>' for label, fixed in fees)
+        scope = escape(tariff['scope'])
+        sources = ' · '.join(f'<a href="{escape(link["url"], quote=True)}">{escape(link["label"])}</a>'
+                             for link in tariff['sources'])
+        canonical = f'<link rel="canonical" href="{url}">' if on_coolcode else ''
+        metrics = '<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>' if on_coolcode else ''
+        page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · Tariff Bench</title>
+<meta name="description" content="Calculate a 30-day {escape(tariff['name'])} bill for 600 kWh plus a 60 W device. See the monthly basic charge, energy rate and added-device cost.">
+{canonical}<link rel="stylesheet" href="../style.css">{metrics}</head>
+<body><header class="topbar"><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Tariff Bench</a></header>
+<main><div class="hero"><h1>{escape(title)}</h1><p class="intro">A 60 W device running continuously for 30 days uses 43.2 kWh.
+At the {escape(tariff['name'])} standard residential energy rate of {energy * 100:.3f}¢/kWh, it adds <strong>${added * energy:.2f}</strong> before tax and surcharges.</p>
+<p><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p></div>
+<section class="card"><h2>What would the household pay?</h2><p>This household otherwise uses 600 kWh in 30 days, with one month of basic charges.
+The device runs for 24 hours each day. Its 0.060 kW × 24 × 30 adds 43.2 kWh, bringing the household to 643.2 kWh.</p>
+<div class="example-table" tabindex="0"><table><caption>Estimated CAD, before tax and surcharges</caption>
+<thead><tr><th scope="col">Service</th><th scope="col">Basic charge</th><th scope="col">600 kWh</th><th scope="col">643.2 kWh</th></tr></thead>
+<tbody>{rows}</tbody></table></div><p>Multiply kWh by the energy rate, then add the basic charge once. A new device on the same service adds energy cost only.</p>
+<p><a href="../?region={key}#calculator">Open this example in the calculator</a> to change billing days, billed months, household use or device power.</p></section>
+<section class="card"><h2>Which accounts does this cover?</h2><p>{scope}</p>
+<p>Rate effective {tariff['effective_from']}. Source reviewed {tariff['reviewed_at']}. This reference edition runs through {rates['valid_through']}.</p>
+<p>{sources}</p></section></main></body></html>'''
+        (folder / 'index.html').write_text(page, encoding='utf-8')
+        ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
+    if on_coolcode:
+        ET.ElementTree(sitemap).write(stage / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
 
 def build(root=ROOT):
@@ -77,6 +132,7 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
+        write_prairie_examples(stage, tool, on_coolcode)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

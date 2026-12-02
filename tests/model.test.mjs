@@ -22,3 +22,20 @@ test('rates warn on review age and reference expiry without changing dates', () 
 test('CSV escapes spreadsheet formula names and includes edition', () => { const s = defaults(); s.devices[0].name = '=HYPERLINK("test")'; const csv = resultCsv(calculate(rates, s), rates); assert.ok(csv.includes('"\'=HYPERLINK(""test"")"')); assert.ok(csv.includes(rates.edition)); });
 test('CSV guards whitespace-prefixed formulas from imported labels', () => { for (const label of ['\t=HYPERLINK("test")', '\r=1+1', '  +1', '\n@SUM(1)']) { const s = defaults(); s.devices[0].name = label; const imported = parseScenario(scenarioFile(s, rates)); const csv = resultCsv(calculate(rates, imported.scenario), rates); assert.ok(csv.includes('"\'' + label.replaceAll('"', '""') + '"')); } });
 test('hidden fields cannot block a different province', () => { const s = defaults(); s.months = ''; assert.doesNotThrow(() => calculate(rates, s)); s.region = 'ns'; s.months = 2; s.baseShares.peak = ''; s.deviceShares.overnight = 'bad'; assert.doesNotThrow(() => calculate(rates, s)); });
+test('Manitoba service size changes only the basic charge; monthly fees scale with the bill', () => {
+  const s = {...defaults(), region: 'mb', months: 2};
+  const result = calculate(rates, s);
+  assert.equal(result.plans.length, 2);
+  for (const plan of result.plans) {
+    close(plan.incremental, 43.2 * 0.09970);
+    close(plan.combined.fixed, 2 * (plan.plan === 'mb-standard' ? 9.84 : 19.68));
+  }
+  assert.equal(parseScenario(scenarioFile(s, rates)).scenario.region, 'mb');
+});
+test('SaskPower standard charges match the published rate for one billed month', () => {
+  const result = calculate(rates, {...defaults(), region: 'sk'});
+  const [plan] = result.plans;
+  close(plan.base.total, 600 * .15476 + 31.16);
+  close(plan.incremental, 43.2 * .15476);
+  assert.ok(resultCsv(result, rates).includes('2026-12-01'));
+});

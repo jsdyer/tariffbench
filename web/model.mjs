@@ -1,5 +1,7 @@
 // Pure calculation engine. Currency stays unrounded until display; kWh is additive.
-export const PLAN_NAMES = { 'bc-tiered': 'BC Hydro · tiered', 'bc-flat': 'BC Hydro · flat', 'bc-tiered-tod': 'BC Hydro · tiered + time of day', 'bc-flat-tod': 'BC Hydro · flat + time of day', 'ns-standard': 'NS Power · standard residential' };
+export const PLAN_NAMES = { 'bc-tiered': 'BC Hydro · tiered', 'bc-flat': 'BC Hydro · flat', 'bc-tiered-tod': 'BC Hydro · tiered + time of day', 'bc-flat-tod': 'BC Hydro · flat + time of day', 'ns-standard': 'NS Power · standard residential',
+  'mb-standard': 'Manitoba Hydro · up to 200 A', 'mb-large': 'Manitoba Hydro · over 200 A',
+  'sk-standard': 'SaskPower · E01 / E03 residential' };
 export function number(value, label, min = 0, max = 1e9) {
   if ((typeof value !== 'number' && typeof value !== 'string') || (typeof value === 'string' && !value.trim())) throw new Error(`${label} is required.`);
   const n = Number(value);
@@ -14,9 +16,9 @@ export function shares(value, label) {
 }
 export function validateScenario(raw) {
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.devices) || raw.devices.length > 200) throw new Error('Use a scenario with at most 200 devices.');
-  if (!['bc', 'ns'].includes(raw.region)) throw new Error('Choose BC Hydro or Nova Scotia Power.');
+  if (!['bc', 'ns', 'mb', 'sk'].includes(raw.region)) throw new Error('Choose a listed electricity provider.');
   const days = number(raw.days, 'Billing days', 1, 366);
-  const months = raw.region === 'ns' ? number(raw.months, 'Billed months', 0.01, 12) : 1;
+  const months = raw.region !== 'bc' ? number(raw.months, 'Billed months', 0.01, 12) : 1;
   const baseKwh = number(raw.baseKwh, 'Other household electricity', 0, 1000000);
   const taxPercent = number(raw.taxPercent, 'Optional tax adjustment', 0, 100);
   const baseShares = raw.region === 'bc' ? shares(raw.baseShares, 'Other household electricity') : { overnight: 0, peak: 0 };
@@ -35,9 +37,10 @@ export function bill(rates, plan, kwh, days, months, allocation, taxPercent = 0)
   if (!Object.hasOwn(PLAN_NAMES, plan)) throw new Error('Unknown rate plan.');
   number(kwh, 'Energy', 0, 1e12); number(days, 'Days', 1, 366); number(months, 'Months', 0.01, 12);
   let energy, fixed, rider = 0, timeOfDay = 0, lowKwh = 0, highKwh = 0;
-  if (plan === 'ns-standard') {
-    energy = kwh * rates.ns.energy;
-    fixed = months * rates.ns.fixed_per_month;
+  if (!plan.startsWith('bc-')) {
+    const service = rates[plan.split('-')[0]];
+    energy = kwh * service.energy;
+    fixed = months * (plan === 'mb-large' ? service.fixed_over_200_amps : service.fixed_per_month);
   } else {
     const r = rates.bc;
     if (plan.startsWith('bc-tiered')) {
@@ -73,9 +76,9 @@ export function calculate(rates, raw) {
   });
   return { scenario: s, addedKwh, totalKwh: s.baseKwh + addedKwh, plans };
 }
-export function freshness(rates, today = new Date()) {
+export function freshness(rates, today = new Date(), region = 'bc') {
   const current = today.toISOString().slice(0, 10);
-  const ageDays = Math.floor((Date.parse(current) - Date.parse(rates.reviewed_at)) / 86400000);
+  const ageDays = Math.floor((Date.parse(current) - Date.parse(rates[region]?.reviewed_at ?? rates.reviewed_at)) / 86400000);
   return { ageDays, expired: current > rates.valid_through, stale: ageDays > rates.review_after_days };
 }
 export function tieredFlatCrossover(rates, days) {
@@ -93,6 +96,6 @@ export function parseScenario(text) {
 }
 const csvCell = value => '"' + String(value).replace(/^(?=[\s]*[=+@-]|[\t\r\n])/, "'").replaceAll('"', '""') + '"';
 export function resultCsv(result, rates) {
-  const rows = [['Tariff Bench electricity estimate', rates.edition], ['Rates reviewed', rates.reviewed_at], ['Currency', 'CAD'], ['Billing days', result.scenario.days], ['Billed months', result.scenario.months], ['Other household kWh', result.scenario.baseKwh], ['Added device kWh', result.addedKwh], ['Optional tax percent', result.scenario.taxPercent], [], ['Plan', 'Base household bill', 'Combined bill', 'Added-device cost', 'Annualized combined bill', 'Annualized added-device cost'], ...result.plans.map(p => [p.name, p.base.total.toFixed(2), p.combined.total.toFixed(2), p.incremental.toFixed(2), p.annual.toFixed(2), p.annualIncremental.toFixed(2)]), [], ['Device', 'Watts', 'Hours/day', 'Quantity', 'Period kWh'], ...result.scenario.devices.map(d => [d.name, d.watts, d.hours, d.quantity, deviceKwh(d, result.scenario.days)]), [], ['Assumptions', 'Estimates using one tariff edition; taxes excluded unless manually entered. No future-rate prediction.'], ['Other household overnight / peak %', result.scenario.baseShares.overnight, result.scenario.baseShares.peak], ['Added device overnight / peak %', result.scenario.deviceShares.overnight, result.scenario.deviceShares.peak]];
+  const rows = [['Tariff Bench electricity estimate', rates.edition], ['Selected tariff reviewed', rates[result.scenario.region].reviewed_at ?? rates.reviewed_at], ['Currency', 'CAD'], ['Billing days', result.scenario.days], ['Billed months', result.scenario.months], ['Other household kWh', result.scenario.baseKwh], ['Added device kWh', result.addedKwh], ['Optional tax percent', result.scenario.taxPercent], [], ['Plan', 'Base household bill', 'Combined bill', 'Added-device cost', 'Annualized combined bill', 'Annualized added-device cost'], ...result.plans.map(p => [p.name, p.base.total.toFixed(2), p.combined.total.toFixed(2), p.incremental.toFixed(2), p.annual.toFixed(2), p.annualIncremental.toFixed(2)]), [], ['Device', 'Watts', 'Hours/day', 'Quantity', 'Period kWh'], ...result.scenario.devices.map(d => [d.name, d.watts, d.hours, d.quantity, deviceKwh(d, result.scenario.days)]), [], ['Assumptions', 'Estimates using one tariff edition; taxes excluded unless manually entered. No future-rate prediction.'], ['Other household overnight / peak %', result.scenario.baseShares.overnight, result.scenario.baseShares.peak], ['Added device overnight / peak %', result.scenario.deviceShares.overnight, result.scenario.deviceShares.peak]];
   return rows.map(row => row.map(csvCell).join(',')).join('\r\n');
 }

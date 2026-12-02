@@ -2,14 +2,14 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Electricity Cost Calculator for BC and Nova Scotia · {{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}"><title>Electricity Cost Calculator for BC, Manitoba, Saskatchewan and Nova Scotia · {{TITLE}}</title>
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to calculator</a>
 <header class="topbar"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
 <main id="main">
-<div class="hero"><p class="eyebrow">HOUSEHOLD ENERGY / BC + NOVA SCOTIA</p><h1>{{TITLE}}</h1><p class="lead">What does it cost to run a device each month?</p><p class="intro"><a href="#region">Choose your electricity provider</a> and enter a device’s power use to estimate its monthly cost. Compare BC Hydro plans or estimate Nova Scotia Power standard service, with fixed charges and tiers included.</p><div class="badges"><span>Canadian dollars</span><span>Private browser calculation</span><span id="edition-badge">Loading rate edition…</span></div></div>
+<div class="hero"><p class="eyebrow">HOUSEHOLD ELECTRICITY</p><h1>{{TITLE}}</h1><p class="lead">What does it cost to run a device each month?</p><p class="intro"><a href="#region">Choose your electricity provider</a> and enter a device’s power use to estimate its monthly cost. Compare BC Hydro plans or estimate Manitoba Hydro, SaskPower and Nova Scotia Power standard service.</p><p class="intro"><a href="./manitoba-hydro-electricity-cost/">Manitoba Hydro bill example</a> · <a href="./saskpower-electricity-cost/">SaskPower bill example</a></p><p><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p><div class="badges"><span>Canadian dollars</span><span>Private browser calculation</span><span id="edition-badge">Loading rate edition…</span></div></div>
 <p id="freshness" class="notice" role="status"></p>
 <div id="load-error" class="error" hidden></div>
 
@@ -18,7 +18,7 @@
 <div class="workspace">
 <div class="inputs">
 <section class="card"><div class="section-heading"><span class="step">1</span><h2>Your bill's starting point</h2></div>
-<label for="region">Electricity provider</label><select id="region"><option value="bc">British Columbia · BC Hydro</option><option value="ns">Nova Scotia · Nova Scotia Power</option></select>
+<label for="region">Electricity provider</label><select id="region"><option value="bc">British Columbia · BC Hydro</option><option value="mb">Manitoba · Manitoba Hydro</option><option value="sk">Saskatchewan · SaskPower</option><option value="ns">Nova Scotia · Nova Scotia Power</option></select><p id="service-scope" class="hint" hidden></p>
 <div class="fields two"><div><label for="days">Days in this billing period</label><input id="days" type="number" min="1" max="366" step="1" value="30"></div><div id="months-field" hidden><label for="months">Months billed for basic charge</label><input id="months" type="number" min="0.01" max="12" step="0.01" value="1"><small>Use the charge period on your bill; 60 days is not automatically 2 months.</small></div></div>
 <label for="base-kwh">Other household use in this period <span>kWh</span></label><input id="base-kwh" type="number" min="0" max="1000000" step="any" value="600"><small>Exclude the devices you add below. For a new device, use your existing bill's kWh here. For a device already on your bill, subtract its estimated kWh first.</small>
 <details><summary>Optional tax adjustment</summary><label for="tax">Simple tax adjustment <span>%</span></label><input id="tax" type="number" min="0" max="100" step="any" value="0"><small>Default is before tax. Enter your own effective percentage if useful. Credits, rebates, rounding rules, arrears and special charges are not modelled.</small></details>

@@ -72,7 +72,7 @@ def main():
                 page.wait_for_function('document.querySelector("#base-kwh").value === "777"')
                 with page.expect_download() as download:
                     page.locator('#export-csv').click()
-                assert '2026-11-reviewed' in Path(download.value.path()).read_text()
+                assert json.loads((ROOT / 'web/rates.json').read_text())['edition'] in Path(download.value.path()).read_text()
                 page.locator('#forget').click()
                 assert page.evaluate('localStorage.length') == 0
                 page.locator('#region').select_option('bc')
@@ -88,6 +88,18 @@ def main():
                 page.set_viewport_size({'width': 390, 'height': 844})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 page.screenshot(path=str(screenshots / 'mobile.png'), full_page=True)
+                for province, slug, plan, expected in [
+                    ('mb', 'manitoba-hydro-electricity-cost', 'mb-standard', '$4.31'),
+                    ('sk', 'saskpower-electricity-cost', 'sk-standard', '$6.69'),
+                ]:
+                    page.goto(f"http://127.0.0.1:{server.server_port}/tariffbench/{slug}/")
+                    assert expected in page.locator('.hero').inner_text()
+                    page.get_by_role('link', name='Open this example in the calculator').click()
+                    page.wait_for_selector(f'[data-plan="{plan}"]')
+                    assert page.locator('#region').input_value() == province
+                    assert page.locator(f'[data-plan="{plan}"] .increment strong').inner_text() == expected
+                    assert page.locator('#time-card').is_hidden()
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()
             print('Browser checks passed: rates, tiers, invalid states, provider switch, custom devices, save/load, JSON/CSV and mobile layout')

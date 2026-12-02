@@ -31,7 +31,18 @@ function applyScenario(s) {
   $('devices').replaceChildren(); s.devices.forEach(addDevice); render();
 }
 function render() {
-  const ns = $('region').value === 'ns'; $('months-field').hidden = !ns; $('time-card').hidden = ns;
+  const region = $('region').value;
+  const monthly = region !== 'bc';
+  $('months-field').hidden = !monthly;
+  $('time-card').hidden = monthly;
+  $('service-scope').textContent = rates[region].scope ?? '';
+  $('service-scope').hidden = !rates[region].scope;
+  const review = rates[region].reviewed_at ?? rates.reviewed_at;
+  const freshnessState = freshness(rates, new Date(), region);
+  $('edition-badge').textContent = 'Selected tariff reviewed ' + review;
+  $('freshness').textContent = freshnessState.expired || freshnessState.stale
+    ? `This tariff was reviewed ${review} for the edition through ${rates.valid_through}. Confirm current rates with your utility.`
+    : `Selected base rates effective ${rates[region].effective_from}. Estimate in Canadian dollars before any optional tax adjustment.`;
   for (const group of ['base', 'device']) {
     const left = 100 - Number($(`${group}-night`).value) - Number($(`${group}-peak`).value);
     $(`${group}-other`).textContent = `${decimal(left, 2)}% in other hours`;
@@ -48,7 +59,7 @@ function render() {
   }
   const result = lastResult, s = result.scenario;
   $('added-kwh').textContent = decimal(result.addedKwh, 2); $('total-kwh').textContent = decimal(result.totalKwh, 2);
-  $('period-note').textContent = `${s.days}-day period${ns ? ` · ${decimal(s.months, 2)} month(s) of basic charges` : ''} · ${s.taxPercent ? `${decimal(s.taxPercent, 2)}% simple tax adjustment` : 'before tax'} · CAD`;
+  $('period-note').textContent = `${s.days}-day period${monthly ? ` · ${decimal(s.months, 2)} month(s) of basic charges` : ''} · ${s.taxPercent ? `${decimal(s.taxPercent, 2)}% simple tax adjustment` : 'before tax'} · CAD`;
   [...$('devices').children].forEach((row, i) => { row.querySelector('.device-total').textContent = `${decimal(deviceKwh(s.devices[i], s.days), 2)} kWh in this billing period`; row.querySelector('.remove').setAttribute('aria-label', `Remove ${s.devices[i].name || 'device'}`); });
   const cards = result.plans.map(p => {
     const card = el('article', undefined, 'plan'); card.dataset.plan = p.plan; card.append(el('h3', p.name));
@@ -56,24 +67,29 @@ function render() {
     const incremental = el('div', undefined, 'increment'); incremental.append(el('strong', money(p.incremental)), el('span', 'Added-device cost')); price.append(combined, incremental); card.append(price);
     card.append(el('p', `Annualized: ${money(p.annual)} total · ${money(p.annualIncremental)} for added devices`, 'annual'));
     const details = el('details'); details.append(el('summary', 'Show bill breakdown')); const list = el('dl', undefined, 'breakdown');
-    for (const [label, value] of [['Energy charge', p.combined.energy], ['Basic charge', p.combined.fixed], ...(ns ? [] : [['BC rate riders (−1.5% net)', p.combined.rider]]), ...(p.plan.endsWith('-tod') ? [['Time-of-day adjustment', p.combined.timeOfDay]] : []), ...(s.taxPercent ? [['Simple tax adjustment', p.combined.tax]] : []), ['Bill without added devices', p.base.total]]) { const line = el('div'); line.append(el('dt', label), el('dd', money(value))); list.append(line); }
+    for (const [label, value] of [['Energy charge', p.combined.energy], ['Basic charge', p.combined.fixed], ...(monthly ? [] : [['BC rate riders (−1.5% net)', p.combined.rider]]), ...(p.plan.endsWith('-tod') ? [['Time-of-day adjustment', p.combined.timeOfDay]] : []), ...(s.taxPercent ? [['Simple tax adjustment', p.combined.tax]] : []), ['Bill without added devices', p.base.total]]) { const line = el('div'); line.append(el('dt', label), el('dd', money(value))); list.append(line); }
     details.append(list); if (p.plan.startsWith('bc-tiered')) details.append(el('p', `${decimal(p.combined.lowKwh, 3)} kWh at tier 1; ${decimal(p.combined.highKwh, 3)} kWh at tier 2. Threshold: ${decimal(rates.bc.threshold_kwh_per_day * s.days, 3)} kWh for ${s.days} days.`, 'hint'));
     card.append(details); return card;
   }); $('plan-results').replaceChildren(...cards);
-  $('crossover').hidden = ns;
+  $('crossover').hidden = monthly;
   $('crossover').textContent = `Tiered vs flat: at these rates, flat becomes cheaper above about ${decimal(tieredFlatCrossover(rates, s.days), 1)} kWh in ${s.days} days, before tax. The crossover is the same with identical time-of-day usage.`;
 }
 function reference() {
-  $('edition-badge').textContent = `Rates reviewed ${rates.reviewed_at}`;
-  const state = freshness(rates);
-  $('freshness').textContent = state.expired ? `This reference edition ends ${rates.valid_through}. Calculations still use the displayed 2026 rates; verify current rates before relying on the estimate.` : state.stale ? `Rates were last reviewed ${rates.reviewed_at} (${state.ageDays} days ago). Verify the official sources before relying on the estimate.` : `Reference rates: BC effective ${rates.bc.effective_from}; NS effective ${rates.ns.effective_from}. Reviewed ${rates.reviewed_at}. Bills are estimates; taxes excluded by default.`;
-  $('maintenance').textContent = `Tariffs are manually reviewed against the official linked sources. Edition ${rates.edition}; reviewed ${rates.reviewed_at}; reference valid through ${rates.valid_through}. A warning appears after ${rates.review_after_days} days without review, or after the reference end date. Rebuilding the site does not update the review date. No automatic rate updates are claimed.`;
+  $('maintenance').textContent = `Edition ${rates.edition} through ${rates.valid_through}. Each provider shows its own manual review date. The appliance refresh does not review tariffs.`;
   const bc = el('div'), ns = el('div'); bc.append(el('h3', 'BC Hydro · standard residential'));
   bc.append(el('p', `Effective ${rates.bc.effective_from}: tiered energy ${decimal(rates.bc.tier1 * 100, 2)}¢ / ${decimal(rates.bc.tier2 * 100, 2)}¢ per kWh, changing at exactly ${rates.bc.threshold_kwh_per_day} kWh per billing day; basic charge ${decimal(rates.bc.tiered_fixed_per_day * 100, 2)}¢/day. Flat energy ${decimal(rates.bc.flat * 100, 2)}¢/kWh; basic charge ${decimal(rates.bc.flat_fixed_per_day * 100, 2)}¢/day. A −1.5% deferral rider and 0% trade-income rider apply to energy and basic charges.`));
   bc.append(el('p', `Time-of-day tariff effective ${rates.bc.tod_effective_from}: −5¢/kWh overnight and +5¢/kWh at peak, added after those riders. Eligibility and available service options must be confirmed with BC Hydro.`));
   ns.append(el('h3', 'Nova Scotia Power · standard residential')); ns.append(el('p', `Effective ${rates.ns.effective_from}: combined energy ${decimal(rates.ns.energy * 100, 3)}¢/kWh plus $${rates.ns.fixed_per_month.toFixed(2)}/month. Use actual billed months for the basic charge. This edition is not suitable for the announced 2027 changes.`));
-  for (const [section, source] of [[bc, rates.bc], [ns, rates.ns]]) { const links = el('div', undefined, 'source-links'); for (const item of source.sources) { const a = el('a', item.label + ' ↗'); a.href = item.url; a.rel = 'noreferrer'; a.target = '_blank'; links.append(a); } section.append(links); }
-  $('rate-reference').replaceChildren(bc, ns);
+  const sections = [[bc, rates.bc], [ns, rates.ns]];
+  for (const r of [rates.mb, rates.sk]) {
+    const section = el('div');
+    section.append(el('h3', r.name + ' · standard residential'));
+    const higher = r.fixed_over_200_amps ? ` up to 200 A or ${money(r.fixed_over_200_amps)} above 200 A` : '';
+    section.append(el('p', `Effective ${r.effective_from}: ${decimal(r.energy * 100, 3)}¢/kWh and ${money(r.fixed_per_month)} per month${higher}. ${r.scope}`));
+    sections.push([section, r]);
+  }
+  for (const [section, source] of sections) { const links = el('div', undefined, 'source-links'); for (const item of source.sources) { const a = el('a', item.label + ' ↗'); a.href = item.url; a.rel = 'noreferrer'; a.target = '_blank'; links.append(a); } section.append(links); }
+  $('rate-reference').replaceChildren(...sections.map(([section]) => section));
 }
 function download(name, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type })); const a = el('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -101,6 +117,8 @@ async function main() {
   $('export-csv').addEventListener('click', () => run(() => { download('tariffbench-results.csv', resultCsv(lastResult, rates), 'text/csv;charset=utf-8'); status('Results exported with the rate edition and assumptions.'); }));
   $('import').addEventListener('click', () => $('import-file').click());
   $('import-file').addEventListener('change', async () => { const file = $('import-file').files[0]; if (!file) return; try { if (file.size > 200000) throw new Error('Scenario file is too large (maximum 200 KB).'); const imported = parseScenario(await file.text()); applyScenario(imported.scenario); status(`Scenario opened locally.${imported.rateEdition !== rates.edition ? ' Recalculated using the displayed rate edition; the file used a different edition.' : ''}`); } catch (error) { status(`Could not open scenario: ${error.message}`); } finally { $('import-file').value = ''; } });
+  const region = new URLSearchParams(location.search).get('region');
+  if (Array.from($('region').options).some(option => option.value === region)) $('region').value = region;
   addDevice(presets[0]); reference(); render();
   appliances().catch(error=>{$('appliance-status').textContent=error.message;});
 }

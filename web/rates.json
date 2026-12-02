@@ -1,5 +1,5 @@
 {
-  "edition": "2026-11-reviewed",
+  "edition": "2026-12-prairies",
   "reviewed_at": "2026-11-24",
   "review_after_days": 90,
   "valid_through": "2026-12-31",
@@ -32,6 +32,43 @@
       {"label": "Nova Scotia Power standard residential rates (combined energy charge)", "url": "https://www.nspower.ca/your-home/residential-rates/standard-residential-service-rate"},
       {"label": "Nova Scotia Power 2026 rate changes", "url": "https://www.nspower.ca/about-us/regulations/changes-to-power-rates"},
       {"label": "Official 2026 tariff book", "url": "https://www.nspower.ca/docs/default-source/regulatory/tariff-book-2026.pdf"}
+    ]
+  },
+  "mb": {
+    "name": "Manitoba Hydro",
+    "province": "Manitoba",
+    "slug": "manitoba-hydro-electricity-cost",
+    "reviewed_at": "2026-12-01",
+    "effective_from": "2026-01-01",
+    "energy": 0.0997,
+    "fixed_per_month": 9.84,
+    "fixed_over_200_amps": 19.68,
+    "scope": "For standard residential service, use the result that matches your service amperage. Seasonal and diesel-zone tariffs have separate rules.",
+    "sources": [
+      {
+        "label": "Manitoba Hydro residential electricity rates",
+        "url": "https://www.hydro.mb.ca/account/rates/residential/"
+      }
+    ]
+  },
+  "sk": {
+    "name": "SaskPower",
+    "province": "Saskatchewan",
+    "slug": "saskpower-electricity-cost",
+    "reviewed_at": "2026-12-01",
+    "effective_from": "2026-02-01",
+    "energy": 0.15476,
+    "fixed_per_month": 31.16,
+    "scope": "E01 city, town and village service and E03 rural service have the same published charges. For individually metered SaskPower customers. Municipal surcharges, diesel, farm, bulk and other utility tariffs are excluded.",
+    "sources": [
+      {
+        "label": "SaskPower residential rate schedule",
+        "url": "https://www.saskpower.com/-/media/SaskPower/Accounts-and-Services/Rates/Service-Rates/Power-Supply-Rates/Report-Rates-Residential.ashx"
+      },
+      {
+        "label": "SaskPower rate directory",
+        "url": "https://www.saskpower.com/accounts/power-rates/power-supply-rates"
+      }
     ]
   }
 }
