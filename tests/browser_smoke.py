@@ -91,6 +91,10 @@ def main():
                 page.set_viewport_size({'width': 390, 'height': 844})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 page.screenshot(path=str(screenshots / 'mobile.png'), full_page=True)
+                sample = json.loads((ROOT / 'dist/data/appliances.json').read_text())['records'][0]
+                page.goto(f"http://127.0.0.1:{server.server_port}/tariffbench/?from=label#appliance={sample['id']}")
+                page.wait_for_function("model => document.querySelector('#devices [data-key=name]')?.value.includes(model)", arg=sample['model'])
+                assert page.locator('#devices .device').count()==1
                 for province, slug, plan, expected in [
                     ('mb', 'manitoba-hydro-electricity-cost', 'mb-standard', '$4.31'),
                     ('sk', 'saskpower-electricity-cost', 'sk-standard', '$6.69'),

@@ -114,11 +114,26 @@ function download(name, text, type) {
 function run(action) { try { action(); } catch (error) { status(error.message || 'That action could not be completed.'); } }
 
 async function appliances() {
+  const requested=new URLSearchParams(location.hash.slice(1)).get('appliance');
+  const initial=JSON.stringify(readScenario());
   const response=await fetch('./data/appliances.json'); if(!response.ok)throw Error('Appliance catalogue unavailable; you can still enter annual kWh or average watts manually.');
   const catalogue=await response.json(); let matches=[];
   function search(){matches=applianceMatches(catalogue.records,$('appliance-query').value);$('appliance-model').replaceChildren();for(const r of matches.slice(0,200)){const o=el('option',`${r.brand} ${r.model} · ${r.annualKwh} kWh/year · ${r.type}`);o.value=r.id;$('appliance-model').append(o)}$('appliance-status').textContent=`${catalogue.count.toLocaleString()} Canadian-market records · captured ${catalogue.capturedAt.slice(0,10)} UTC · source updated ${catalogue.sourceUpdatedAt?.slice(0,10)||'not supplied'}. ${matches.length} matches; showing ${Math.min(matches.length,200)}. Refine a broad search.`;$('add-appliance').disabled=!matches.length;}
   $('appliance-query').addEventListener('input',search);
   $('add-appliance').addEventListener('click',()=>{const r=matches.find(x=>x.id===$('appliance-model').value);if(!r)return;addDevice({name:`${r.brand} ${r.model} · ${r.annualKwh} kWh/yr`,watts:applianceWatts(r.annualKwh),hours:24,quantity:1});render();status(`Added ${r.brand} ${r.model} using its ${r.annualKwh} kWh/year reference rating.`);});search();
+  if(requested){
+    const r=catalogue.records.find(row=>row.id===requested);
+    if(!r){status('This model is missing from the current catalogue. The example load is unchanged.');return;}
+    $('appliance-query').value=r.model;search();
+    $('appliance-model').value=r.id;
+    if(JSON.stringify(readScenario())!==initial){
+      status('Your edits are intact. Select Add appliance to include the requested model.');return;
+    }
+    $('devices').replaceChildren();
+    addDevice({name:r.brand+' '+r.model+' · '+r.annualKwh+' kWh/yr',watts:applianceWatts(r.annualKwh),hours:24,quantity:1});
+    render();
+    status('Loaded '+r.brand+' '+r.model+' from Appliance Plate in place of the example device. Set your provider, household use and time shares.');
+  }
 }
 
 async function main() {
