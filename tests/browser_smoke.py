@@ -33,6 +33,9 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/tariffbench/")
                 page.wait_for_selector('[data-plan="bc-tiered"]')
+                page.locator('#shift').fill('100')
+                assert page.inner_text('#shift-percent')=='100%'
+                assert page.locator('#shift-bills p').count()==2
                 assert page.locator('#added-kwh').inner_text() == '43.2'
                 assert page.locator('#total-kwh').inner_text() == '643.2'
                 assert page.locator('[data-plan="bc-tiered"] .plan-price strong').first.inner_text() == '$82.13'

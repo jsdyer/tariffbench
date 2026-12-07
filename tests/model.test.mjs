@@ -39,3 +39,12 @@ test('SaskPower standard charges match the published rate for one billed month',
   close(plan.incremental, 43.2 * .15476);
   assert.ok(resultCsv(result, rates).includes('2026-12-01'));
 });
+
+import {shiftPeak} from '../web/model.mjs';
+test('peak shift includes both loads and optional tax without changing the saved bill',()=>{
+ const s=defaults();s.baseKwh=100;s.taxPercent=5;s.baseShares=s.deviceShares={overnight:0,peak:100};
+ const r=calculate(rates,s), t=shiftPeak(rates,r,50);
+ close(t.moved,r.totalKwh/2);close(t.saving,t.moved*.1*1.05);
+ assert.equal(t.plans.length,2);close(t.plans[0].before-t.plans[0].after,t.saving);
+ close(shiftPeak(rates,r,0).saving,0);
+});

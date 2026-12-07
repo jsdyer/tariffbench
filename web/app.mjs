@@ -1,5 +1,5 @@
 import { applianceWatts, applianceMatches } from './appliances.mjs';
-import { calculate, deviceKwh, freshness, tieredFlatCrossover, scenarioFile, parseScenario, resultCsv } from './model.mjs';
+import { shiftPeak, calculate, deviceKwh, freshness, tieredFlatCrossover, scenarioFile, parseScenario, resultCsv } from './model.mjs';
 const $ = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(value);
 const decimal = (value, places = 1) => new Intl.NumberFormat('en-CA', { maximumFractionDigits: places }).format(value);
@@ -71,9 +71,26 @@ function render() {
     details.append(list); if (p.plan.startsWith('bc-tiered')) details.append(el('p', `${decimal(p.combined.lowKwh, 3)} kWh at tier 1; ${decimal(p.combined.highKwh, 3)} kWh at tier 2. Threshold: ${decimal(rates.bc.threshold_kwh_per_day * s.days, 3)} kWh for ${s.days} days.`, 'hint'));
     card.append(details); return card;
   }); $('plan-results').replaceChildren(...cards);
+  $('shift-card').hidden=monthly;
+  if(!monthly) renderShift();
   $('crossover').hidden = monthly;
   $('crossover').textContent = `Tiered vs flat: at these rates, flat becomes cheaper above about ${decimal(tieredFlatCrossover(rates, s.days), 1)} kWh in ${s.days} days, before tax. The crossover is the same with identical time-of-day usage.`;
 }
+function renderShift() {
+  if(!lastResult || lastResult.scenario.region!=='bc') return;
+  const pct=Number($('shift').value);
+  const trial=shiftPeak(rates,lastResult,pct);
+  $('shift-percent').textContent=pct+'%';
+  $('shift-saving').textContent=trial.peak
+    ? 'Moving '+decimal(trial.moved,2)+' of '+decimal(trial.peak,2)+' peak kWh saves '+money(trial.saving)+' over '+lastResult.scenario.days+' days on either time-of-day plan.'
+    : 'There is no peak use to move. Set a peak share above zero to try this experiment.';
+  $('shift-bills').replaceChildren(...trial.plans.map(p=>{
+    const gap=p.after-p.standard;
+    return el('p',p.name+' · '+money(p.before)+' → '+money(p.after)+' · '+
+      (Math.abs(gap)<.005?'Same estimated cost':money(Math.abs(gap))+(gap>0?' more':' less'))+' compared with '+money(p.standard)+' without time pricing.');
+  }));
+}
+$('shift').oninput=renderShift;
 function reference() {
   $('maintenance').textContent = `Edition ${rates.edition} through ${rates.valid_through}. Each provider shows its own manual review date. The appliance refresh does not review tariffs.`;
   const bc = el('div'), ns = el('div'); bc.append(el('h3', 'BC Hydro · standard residential'));

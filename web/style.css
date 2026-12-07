@@ -6,3 +6,5 @@
 .example-table table { border-collapse: collapse; width: 100%; }
 .example-table caption, .example-table th, .example-table td { padding: .5rem; text-align: left; }
 .example-table td, .example-table th { border-bottom: 1px solid #c5cbbd; }
+
+#shift-card{border-top:1px solid currentColor;margin-top:1rem}#shift{width:100%;accent-color:#147663}

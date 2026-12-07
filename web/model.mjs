@@ -99,3 +99,15 @@ export function resultCsv(result, rates) {
   const rows = [['Tariff Bench electricity estimate', rates.edition], ['Selected tariff reviewed', rates[result.scenario.region].reviewed_at ?? rates.reviewed_at], ['Currency', 'CAD'], ['Billing days', result.scenario.days], ['Billed months', result.scenario.months], ['Other household kWh', result.scenario.baseKwh], ['Added device kWh', result.addedKwh], ['Optional tax percent', result.scenario.taxPercent], [], ['Plan', 'Base household bill', 'Combined bill', 'Added-device cost', 'Annualized combined bill', 'Annualized added-device cost'], ...result.plans.map(p => [p.name, p.base.total.toFixed(2), p.combined.total.toFixed(2), p.incremental.toFixed(2), p.annual.toFixed(2), p.annualIncremental.toFixed(2)]), [], ['Device', 'Watts', 'Hours/day', 'Quantity', 'Period kWh'], ...result.scenario.devices.map(d => [d.name, d.watts, d.hours, d.quantity, deviceKwh(d, result.scenario.days)]), [], ['Assumptions', 'Estimates using one tariff edition; taxes excluded unless manually entered. No future-rate prediction.'], ['Other household overnight / peak %', result.scenario.baseShares.overnight, result.scenario.baseShares.peak], ['Added device overnight / peak %', result.scenario.deviceShares.overnight, result.scenario.deviceShares.peak]];
   return rows.map(row => row.map(csvCell).join(',')).join('\r\n');
 }
+
+export function shiftPeak(rates, result, percent) {
+  const s=result.scenario;
+  if(s.region!=='bc' || !Number.isFinite(percent) || percent<0 || percent>100) throw Error('Choose a BC peak share from 0 to 100.');
+  const peak=(s.baseKwh*s.baseShares.peak+result.addedKwh*s.deviceShares.peak)/100;
+  const moved=peak*percent/100;
+  const saving=moved*(rates.bc.peak_adjustment-rates.bc.overnight_adjustment)*(1+s.taxPercent/100);
+  return {peak,moved,saving,plans:result.plans.filter(p=>p.plan.endsWith('-tod')).map(p=>({
+    name:p.name,before:p.combined.total,after:p.combined.total-saving,
+    standard:result.plans.find(other=>other.plan===p.plan.slice(0,-4)).combined.total
+  }))};
+}
