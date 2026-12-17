@@ -1,3 +1,5 @@
+import {providers,takeHeating,fridgeLink,fridgePair} from './handoffs.mjs';
+import {startComparison,displayComparison,showError} from './comparison.mjs';
 import { applianceWatts, applianceMatches } from './appliances.mjs';
 import { shiftPeak, calculate, deviceKwh, freshness, tieredFlatCrossover, scenarioFile, parseScenario, resultCsv } from './model.mjs';
 const $ = id => document.getElementById(id);
@@ -28,9 +30,10 @@ function readScenario() {
 }
 function applyScenario(s) {
   for (const [id, value] of Object.entries({ region: s.region, days: s.days, months: s.months, 'base-kwh': s.baseKwh, tax: s.taxPercent, 'base-night': s.baseShares.overnight, 'base-peak': s.baseShares.peak, 'device-night': s.deviceShares.overnight, 'device-peak': s.deviceShares.peak })) $(id).value = value;
-  $('devices').replaceChildren(); s.devices.forEach(addDevice); render();
+  $('devices').replaceChildren(); s.devices.forEach(addDevice); render(); $('calculator').dispatchEvent(new Event('applied'));
 }
 function render() {
+  displayComparison(rates,readScenario());
   const region = $('region').value;
   const monthly = region !== 'bc';
   $('months-field').hidden = !monthly;
@@ -118,14 +121,40 @@ async function appliances() {
   const initial=JSON.stringify(readScenario());
   const response=await fetch('./data/appliances.json'); if(!response.ok)throw Error('Appliance catalogue unavailable; you can still enter annual kWh or average watts manually.');
   const catalogue=await response.json(); let matches=[];
-  function search(){matches=applianceMatches(catalogue.records,$('appliance-query').value);$('appliance-model').replaceChildren();for(const r of matches.slice(0,200)){const o=el('option',`${r.brand} ${r.model} · ${r.annualKwh} kWh/year · ${r.type}`);o.value=r.id;$('appliance-model').append(o)}$('appliance-status').textContent=`${catalogue.count.toLocaleString()} Canadian-market records · captured ${catalogue.capturedAt.slice(0,10)} UTC · source updated ${catalogue.sourceUpdatedAt?.slice(0,10)||'not supplied'}. ${matches.length} matches; showing ${Math.min(matches.length,200)}. Refine a broad search.`;$('add-appliance').disabled=!matches.length;}
+  function compareLink(){
+    const item=matches.find(r=>r.id===$('appliance-model').value);
+    const path=fridgeLink(item,$('region').value);
+    const link=$('appliance-compare');
+    link.hidden=!path;
+    if(path){
+      link.href=path;
+      link.textContent='Find a similar fridge for '+item.brand+' '+item.model+' →';
+    }else link.removeAttribute('href');
+  }
+  $('appliance-model').addEventListener('change',compareLink);
+  $('region').addEventListener('change',compareLink);
+  $('calculator').addEventListener('applied',compareLink);
+  function search(){matches=applianceMatches(catalogue.records,$('appliance-query').value);$('appliance-model').replaceChildren();for(const r of matches.slice(0,200)){const o=el('option',`${r.brand} ${r.model} · ${r.annualKwh} kWh/year · ${r.type}`);o.value=r.id;$('appliance-model').append(o)}$('appliance-status').textContent=`${catalogue.count.toLocaleString()} Canadian-market records · captured ${catalogue.capturedAt.slice(0,10)} UTC · source updated ${catalogue.sourceUpdatedAt?.slice(0,10)||'not supplied'}. ${matches.length} matches; showing ${Math.min(matches.length,200)}. Refine a broad search.`;$('add-appliance').disabled=!matches.length;compareLink();}
   $('appliance-query').addEventListener('input',search);
   $('add-appliance').addEventListener('click',()=>{const r=matches.find(x=>x.id===$('appliance-model').value);if(!r)return;addDevice({name:`${r.brand} ${r.model} · ${r.annualKwh} kWh/yr`,watts:applianceWatts(r.annualKwh),hours:24,quantity:1});render();status(`Added ${r.brand} ${r.model} using its ${r.annualKwh} kWh/year reference rating.`);});search();
+  const params=new URLSearchParams(location.hash.slice(1));
+  if(params.has('first') || params.has('second')){
+    try {
+      const regions=new URLSearchParams(location.search).getAll('region');
+      if(regions.length!==1 || !providers.includes(regions[0])){
+        throw Error('Choose a listed electricity provider in Appliance Plate and send the two models again.');
+      }
+      const pair=fridgePair(params,catalogue);
+      startComparison(pair);
+      render();
+    }catch(error){showError(error.message)}
+    return;
+  }
   if(requested){
     const r=catalogue.records.find(row=>row.id===requested);
     if(!r){status('This model is missing from the current catalogue. The example load is unchanged.');return;}
     $('appliance-query').value=r.model;search();
-    $('appliance-model').value=r.id;
+    $('appliance-model').value=r.id;compareLink();
     if(JSON.stringify(readScenario())!==initial){
       status('Your edits are intact. Select Add appliance to include the requested model.');return;
     }
@@ -151,7 +180,19 @@ async function main() {
   $('import-file').addEventListener('change', async () => { const file = $('import-file').files[0]; if (!file) return; try { if (file.size > 200000) throw new Error('Scenario file is too large (maximum 200 KB).'); const imported = parseScenario(await file.text()); applyScenario(imported.scenario); status(`Scenario opened locally.${imported.rateEdition !== rates.edition ? ' Recalculated using the displayed rate edition; the file used a different edition.' : ''}`); } catch (error) { status(`Could not open scenario: ${error.message}`); } finally { $('import-file').value = ''; } });
   const region = new URLSearchParams(location.search).get('region');
   if (Array.from($('region').options).some(option => option.value === region)) $('region').value = region;
-  addDevice(presets[0]); reference(); render();
-  appliances().catch(error=>{$('appliance-status').textContent=error.message;});
+  const fragment=new URLSearchParams(location.hash.slice(1));
+  if(location.hash==='#heating'){
+    try{
+      const heating=takeHeating(sessionStorage);
+      $('region').value=heating.region;
+      startComparison(heating);
+    }catch{showError('This private heating estimate is missing or expired. Open Heat Bench and send it again from this tab.')}
+    history.replaceState(null,'',location.pathname+location.search);
+  }else if(!fragment.has('first') && !fragment.has('second'))addDevice(presets[0]);
+  reference(); render();
+  appliances().catch(error=>{
+    $('appliance-status').textContent=error.message;
+    if(fragment.has('first')||fragment.has('second'))showError('The appliance catalogue could not be loaded. Try again later.');
+  });
 }
 main().catch(error => { $('load-error').hidden = false; $('load-error').textContent = `The calculator could not start. ${error.message} Reload the page or report an issue below.`; $('calculator').hidden = true; });

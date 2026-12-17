@@ -107,6 +107,30 @@ def main():
                     assert page.locator(f'[data-plan="{plan}"] .increment strong').inner_text() == expected
                     assert page.locator('#time-card').is_hidden()
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                base=f'http://127.0.0.1:{server.server_port}/tariffbench/'
+                records=json.loads((ROOT/'dist/data/appliances.json').read_text())['records']
+                a,b=[r['id'] for r in records if r.get('capacityFt3')][:2]
+                fragment=f'#first={a}&second={b}'
+                page.goto(base+'?region=ns'+fragment)
+                page.wait_for_selector('#side-by-side article')
+                assert page.locator('#side-by-side article').count()==1
+                page.click('#side-by-side button')
+                page.select_option('#region','bc')
+                page.click('#return-comparison')
+                assert page.url.endswith(fragment)
+                assert page.locator('#side-by-side article').count()==4
+                assert page.get_attribute('#side-by-side a','href')==f'/applianceplate/?region=bc#a={a}&b={b}'
+                page.fill('#days','')
+                assert page.locator('#side-by-side article').count()==0
+                page.goto(base+'?region=zz'+fragment)
+                page.wait_for_selector('#side-by-side h2')
+                assert 'unavailable' in page.inner_text('#side-by-side')
+                page.evaluate("sessionStorage.setItem('coolcode:tariffbench:heat-v1',JSON.stringify({version:1,at:Date.now(),region:'mb',low:1200,high:2000}))")
+                page.goto(base+'#heating')
+                page.wait_for_selector('#side-by-side article')
+                assert page.url==base and page.input_value('#region')=='mb'
+                assert not page.evaluate("sessionStorage.getItem('coolcode:tariffbench:heat-v1')")
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()
             print('Browser checks passed: rates, tiers, invalid states, provider switch, custom devices, save/load, JSON/CSV and mobile layout')

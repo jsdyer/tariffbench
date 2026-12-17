@@ -5,7 +5,7 @@
 Estimate how much your NAS, desktop, heater or other device adds to the household electricity bill. Compare BC Hydro tiered and flat residential service, with optional time-of-day overlays, or calculate Manitoba Hydro, SaskPower and Nova Scotia Power standard residential service. No account, API key, file upload or installation is required.
 
 <!-- coolcode:guide -->
-Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check. Move a share of BC peak consumption overnight and compare both time-of-day bills with their standard rates.
+Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check. Find a similar refrigerator in Appliance Plate and bring both labels back for a side-by-side bill comparison. You can also price a heating range from Heat Bench.
 <!-- /coolcode:guide -->
 
 ## Rate edition and calculations
@@ -39,7 +39,7 @@ Official sources are linked in `web/rates.json` and in the tool: [BC electric ta
 
 ## Privacy
 
-The application fetches its public `rates.json` and `presets.json`, then calculates locally. Inputs and imported scenario files are never uploaded or included in URLs. A namespaced browser-storage key, `coolcode:tariffbench:scenario:v1`, is written only by **Save on this device**, read only by **Restore saved**, and removed by **Delete saved**. Files you export contain your entered device names and usage. The common CoolCode aggregate visit counter does not receive calculator inputs.
+The application fetches its public `rates.json` and `presets.json`, then calculates locally. Private values and imported files stay local. Links to Appliance Plate carry the provider region and public model IDs. A namespaced browser-storage key, `coolcode:tariffbench:scenario:v1`, is written only by **Save on this device**, read only by **Restore saved**, and removed by **Delete saved**. Files you export contain your entered device names and usage. The common CoolCode aggregate visit counter does not receive calculator inputs.
 
 ## Expand or customize
 
@@ -75,3 +75,11 @@ Annual kWh is converted to average watts as `annualKwh × 1000 / (365 × 24)` an
 Edit `config/appliances.json` to review the export, expected market and minimum coverage. Run `python3 scripts/refresh_appliances.py` or the manual Pages workflow. Monthly collection checks the SODA3 CSV export against a direct count and a second view of the same [ENERGY STAR table](https://data.energystar.gov/resource/p5st-her9.json). Cached column statistics can lag the live catalogue. Before filtering to Canada, the importer checks every unique ID against the brand, model, market, type, annual rating, capacity and certification date. The publisher’s edition must stay the same throughout the download. Appliance Plate reads the same validated snapshot. First publication collects if no snapshot exists. Failed collection prevents deployment; existing published data remains available. Scheduled appliance collection **does not review or advance tariff dates**. The existing tariff validity warning remains active. Register pages.yml cron `31 9 2 * *` and freshness `/tariffbench/data/appliances-status.json` → `capturedAt` with a 45-day tolerance in the watchdog. The separate schedule guard protects this collector only. No key is required.
 
 Appliance Plate links use `#appliance=ENERGY_STAR_ID`. A matching published rating replaces the example load when the calculator is still untouched. Set the household total excluding that appliance and review the time shares.
+
+## Comparing two options
+
+Choose a refrigerator and follow the similar-model link. Appliance Plate opens it as A and suggests a second model if the catalogue has one with the same layout and a capacity within 10%. Bring two models back using the bill comparison link. For example, [compare two 12.1 ft³ labels in Saskatchewan](https://coolcode.ca/tariffbench/?region=sk#first=2359704&second=4005825). Each identifier must match one current record. Recheck both example IDs during catalogue reviews.
+
+Heat Bench can also pass a low and high estimate of annual heating electricity in the same tab. The one-time entry `coolcode:tariffbench:heat-v1` contains a transfer version, timestamp, province and two annual kWh values. The recipient removes it when read and rejects expired, malformed or future-dated transfers. After five minutes, reopen Heat Bench to send another. No consumption enters the URL.
+
+Each option is priced independently against the same household baseline. The estimate spreads annual kWh evenly over 365 days, so actual winter heating costs can differ sharply. Use other household kWh excluding the load under test. Changing the provider or billing assumptions recalculates the comparison. Extra devices, saved scenarios and exports belong to the separate manual estimate.

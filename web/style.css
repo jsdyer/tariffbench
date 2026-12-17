@@ -8,3 +8,11 @@
 .example-table td, .example-table th { border-bottom: 1px solid #c5cbbd; }
 
 #shift-card{border-top:1px solid currentColor;margin-top:1rem}#shift{width:100%;accent-color:#147663}
+#side-by-side {margin:1.5rem 0;border-top:5px solid var(--green);overflow-wrap:anywhere}
+#side-by-side .pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.85rem;margin:1rem 0}
+.pair-grid>div,.pair-grid>article{padding:.85rem;background:#eff6ed;border-radius:.65rem}
+#side-by-side .pair-grid>article{background:#14483f;color:#fff}
+#side-by-side .pair-grid h3{font-size:1rem;margin:0 0 .5rem;color:inherit}
+#side-by-side .pair-grid p{margin:.2rem 0 0;color:inherit}
+#side-by-side .pair-grid article strong{font-size:1.2rem;color:#e1f8a3}
+#appliance-compare {overflow-wrap:anywhere}
