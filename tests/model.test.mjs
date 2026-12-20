@@ -48,3 +48,24 @@ test('peak shift includes both loads and optional tax without changing the saved
  assert.equal(t.plans.length,2);close(t.plans[0].before-t.plans[0].after,t.saving);
  close(shiftPeak(rates,r,0).saving,0);
 });
+
+import { trialHours } from '../web/model.mjs';
+test('runtime preview crosses a tier without changing any device, export or time share', () => {
+  const scenario = defaults();
+  scenario.baseKwh = 650;
+  scenario.taxPercent = 8;
+  scenario.deviceShares = { overnight: 15, peak: 30 };
+  scenario.devices.push({ name:'Second load', watts:15, hours:6, quantity:2 });
+  const result = calculate(rates,scenario);
+  const old = JSON.stringify(result);
+  const trial = trialHours(rates,result,0,3,'bc-tiered-tod');
+  const expected = calculate(rates,{...scenario, devices:[{...scenario.devices[0], hours:3}, scenario.devices[1]]});
+  close(trial.kwh,5.4);
+  close(trial.after,expected.plans.find(p=>p.plan==='bc-tiered-tod').combined.total);
+  close(trial.delta,trial.after-trial.before);
+  assert.ok(trial.delta < 0);
+  assert.equal(JSON.stringify(result),old);
+  assert.throws(()=>trialHours(rates,result,0,25,'bc-flat'));
+  assert.throws(()=>trialHours(rates,result,-1,1,'bc-flat'));
+  assert.throws(()=>trialHours(rates,result,0,1,'ns-standard'));
+});

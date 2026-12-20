@@ -111,3 +111,21 @@ export function shiftPeak(rates, result, percent) {
     standard:result.plans.find(other=>other.plan===p.plan.slice(0,-4)).combined.total
   }))};
 }
+
+// Use the entire bill for a runtime comparison. Changing just one load can
+// cross a tier boundary, and BC time-of-day shares apply to the whole group.
+export function trialHours(rates, result, index, hours, plan) {
+  const { scenario } = result;
+  if (!Number.isInteger(index) || !scenario.devices[index]) throw Error('Choose a device.');
+  const before = result.plans.find(item => item.plan === plan);
+  if (!before) throw Error('Choose a plan for the selected provider.');
+  const devices = scenario.devices.map((device, i) => i === index ? { ...device, hours } : device);
+  const test = calculate(rates, { ...scenario, devices });
+  const after = test.plans.find(item => item.plan === plan);
+  return {
+    before: before.combined.total,
+    after: after.combined.total,
+    delta: after.combined.total - before.combined.total,
+    kwh: deviceKwh(test.scenario.devices[index], scenario.days)
+  };
+}

@@ -8,6 +8,12 @@ Estimate how much your NAS, desktop, heater or other device adds to the househol
 Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check. Find a similar refrigerator in Appliance Plate and bring both labels back for a side-by-side bill comparison. You can also price a heating range from Heat Bench.
 <!-- /coolcode:guide -->
 
+## Meter and runtime preview
+
+The dial shows the added devices’ share of household electricity use for this billing period. At zero total use there is no share to display. Choose a plan on the meter to see what those devices add to the bill. The full estimate and results export keep all plans for the selected provider.
+
+In the devices panel, choose a row and move the hours slider to see how the household bill would change under the meter’s plan. This uses the same tariff calculation, keeping time-of-day shares and other inputs fixed. The preview leaves your scenario untouched until you select **Use these hours**.
+
 ## Rate edition and calculations
 
 `web/rates.json` is the reviewed, versioned source of rates and official source links. It is bundled with the application; a build does **not** fetch rates or change the review timestamp.

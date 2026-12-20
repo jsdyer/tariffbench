@@ -41,12 +41,28 @@ def main():
                 assert page.locator('[data-plan="bc-tiered"] .plan-price strong').first.inner_text() == '$82.13'
                 assert page.locator('[data-plan="bc-tiered"] .increment strong').inner_text() == '$5.05'
                 assert page.evaluate('localStorage.length') == 0
+                assert page.inner_text('#meter-cost') == '$5.05'
+                assert page.inner_text('#share-reading') == '6.72%'
+                page.select_option('#meter-plan','bc-flat')
+                assert page.inner_text('#meter-cost') == page.inner_text('[data-plan="bc-flat"] .increment strong')
+                page.locator('#test-hours').fill('8')
+                assert '14.4 kWh' in page.inner_text('#test-result')
+                assert page.inner_text('#added-kwh') == '43.2'
+                page.click('#use-hours')
+                assert page.input_value('#devices [data-key="hours"]') == '8'
+                assert page.inner_text('#added-kwh') == '14.4'
+                assert page.input_value('#meter-plan') == 'bc-flat'
+                page.fill('#devices [data-key="hours"]','24')
+                page.select_option('#meter-plan','bc-tiered')
                 page.locator('#base-kwh').fill('650')
                 assert page.locator('[data-plan="bc-tiered"] .increment strong').inner_text() == '$5.65'
                 page.locator('#days').fill('')
                 assert page.locator('#validation').is_visible()
                 assert page.locator('#result-content').is_hidden()
                 assert page.locator('#export-csv').is_disabled()
+                assert page.locator('#runtime').is_hidden()
+                assert page.inner_text('#meter-cost') == '—'
+                assert page.locator('#needle').is_hidden()
                 page.locator('#days').fill('30')
                 page.locator('#base-night').fill('90')
                 page.locator('#base-peak').fill('20')
@@ -55,6 +71,8 @@ def main():
                 assert page.locator('#validation').is_hidden()
                 assert page.locator('#months-field').is_visible()
                 assert page.locator('#time-card').is_hidden()
+                assert page.locator('#meter-plan').is_disabled()
+                assert page.input_value('#meter-plan') == 'ns-standard'
                 page.locator('#months').fill('2')
                 assert page.locator('.plan').count() == 1
                 page.locator('#add-device').click()
@@ -86,6 +104,7 @@ def main():
                 page.locator('#appliance-query').fill('Whirlpool')
                 page.locator('#add-appliance').click()
                 assert page.locator('#devices .device').count()==before+1
+                assert 'Added' in page.inner_text('#appliance-added')
                 assert 'kWh/yr' in page.locator('#devices .device').last.locator('[data-key="name"]').input_value()
                 page.screenshot(path=str(screenshots / 'desktop.png'), full_page=True)
                 page.set_viewport_size({'width': 390, 'height': 844})
@@ -114,6 +133,9 @@ def main():
                 page.goto(base+'?region=ns'+fragment)
                 page.wait_for_selector('#side-by-side article')
                 assert page.locator('#side-by-side article').count()==1
+                page.click('.bench-nav a[href="#fridges"]')
+                assert page.url.endswith(fragment)
+                assert page.evaluate("document.activeElement.id") == 'fridges'
                 page.click('#side-by-side button')
                 page.select_option('#region','bc')
                 page.click('#return-comparison')

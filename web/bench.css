@@ -1,0 +1,201 @@
+/* Utility bench. The meter is a readout of the calculator, not an input. */
+:root {
+  --ink:#122f32;
+  --green:#095c5c;
+  --muted:#496266;
+  --border:#bccdca;
+  --amber:#ffd17a;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  color:var(--ink);
+  background:#eaf0ed;
+}
+.topbar {padding-block:.85rem}
+.topbar a:hover,.bench-nav a:hover{text-decoration:underline}
+.instrument {
+  display:grid;
+  grid-template-columns:1.26fr minmax(0,1fr);
+  align-items:stretch;
+  border:1px solid #0f292b;
+  border-radius:12px 12px 0 0;
+  color:#fff6da;
+  background:#153539;
+  background-image:radial-gradient(circle,#407a743b 1px,transparent 1.5px);
+  background-size:9px 9px;
+}
+.nameplate {
+  padding:1.8rem 34% 1.7rem clamp(1.25rem,2.5vw,2rem);
+  background:url('./grid.svg') right bottom/37% auto no-repeat;
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  justify-content:center;
+}
+.nameplate h1 {font-size:clamp(2.65rem,5.25vw,4.3rem);line-height:1;letter-spacing:-.059em;font-weight:830;margin:0}
+.nameplate .eyebrow {display:flex;align-items:center;gap:.6rem;color:var(--amber);font:700 .8rem/1.1 var(--mono);letter-spacing:.095em;text-transform:uppercase}
+.nameplate .eyebrow span {font:900 1.6rem/1 system-ui;display:block}
+.nameplate p:not(.eyebrow) {max-width:26ch;font-size:clamp(1.05rem,1.6vw,1.32rem);letter-spacing:-.01em;margin:.75rem 0;line-height:1.3}
+.nameplate a {color:var(--amber);font-size:.92rem;font-weight:650}
+#meter {
+  margin:1.25rem 1.3rem 1.25rem 0;
+  padding:1.05rem;
+  background:#325155;
+  border-radius:9px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+  align-items:stretch;
+  gap:1rem;
+  box-shadow:0 2px 0 #567270 inset,0 3px 0 #092428,0 0 0 1px #092428;
+  font-variant-numeric:tabular-nums;
+}
+.gauge {
+  background:linear-gradient(135deg,#fffbea,#f5ead1);
+  border-radius:6px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:.65rem .3rem;
+  min-width:0;
+  box-shadow:0 0 0 3px #0b252a,0 3px 4px #43341650 inset;
+  color:var(--ink);
+}
+.gauge svg {display:block;width:100%;max-width:14rem}
+.gauge span {font-weight:650;text-align:center;font-size:.8rem}
+.gauge strong {font:700 1.4rem/1.15 var(--mono);letter-spacing:-.04em}
+.display {min-width:0;display:flex;flex-direction:column;justify-content:center}
+.display label,#meter-title {font:700 .7rem/1.22 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#e7f2ef}
+.display label {margin:0 0 .25rem}
+#meter-plan {background:#163538;color:white;font-weight:600;min-height:40px;border-color:#688587;font-size:.87rem;padding:.35rem}
+#meter-plan:disabled {opacity:1;-webkit-text-fill-color:white;appearance:none;background-color:#1b3e41}
+#meter-title {margin-top:.75rem}
+#meter-cost {
+  margin:.28rem 0;
+  border:2px solid #102627;
+  border-radius:4px;
+  padding:.28rem .55rem;
+  background:repeating-linear-gradient(0deg,#ffd580 0,#ffd580 2px,#f9c972 2px,#f9c972 3px);
+  color:#372911;
+  box-shadow:0 3px 3px #5d431541 inset;
+  font:700 clamp(1.6rem,2.9vw,2.5rem)/1.2 var(--mono);
+  letter-spacing:-.04em;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+#meter-period{font-size:.76rem;color:#fff}
+.bench-nav {display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:1px;background:#64807c;color:white;border-bottom:4px solid #e79236}
+.bench-nav a {flex:auto;display:grid;place-items:center;font-weight:680;background:#214a4d;color:white;text-decoration:none;font-size:.92rem;text-align:center;padding:.65rem .9rem}
+.bench-nav a:hover,.bench-nav a:focus-visible {background:#123438}
+.bench-nav a:focus-visible {outline-offset:-4px}
+#freshness {border:0;border-left:4px solid #bd7b25;border-radius:0;padding:.56rem 1rem;font-size:.85rem;color:#58431f}
+.workspace {margin-top:.8rem;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.workspace>* {min-width:0;overflow-wrap:anywhere}
+.outputs {position:static}
+.card {border-radius:8px;padding:clamp(1rem,2vw,1.45rem);margin-bottom:1rem}
+.inputs .card {border-top:4px solid #185858}
+.step {border-radius:3px;color:#fff;background:#145453;font:700 .92rem var(--mono)}
+.section-heading h2 {font-size:clamp(1.1rem,1.7vw,1.34rem);letter-spacing:-.03em}
+.section-heading {margin-bottom:.75rem}
+.energy-summary strong,.plan-price strong,.increment strong,.device-total,#shift-saving,#test-duration {font-variant-numeric:tabular-nums}
+input,select,button {border-radius:5px;border-color:#92aead}
+button:hover {background:#e1f1ed}
+#calculator:not(:focus-visible),.card:focus {outline:0}
+#calculator,.card,#region,#runtime {scroll-margin-top:5rem}
+.jump {display:inline-block;margin:.2rem 0;font-size:.9rem;font-weight:650}
+.results>.jump {float:right;margin:0;font-size:.79rem}
+.results {background:#dae8e4;border-color:#a9c6bd;border-top:4px solid #d1772a}
+.results .eyebrow {font-family:var(--mono);font-size:.79rem;letter-spacing:.1em;color:#124145}
+.energy-summary {border-bottom:1px solid #abc6c2;padding:.6rem 0 1rem;clear:both}
+.energy-summary span,.plan h3 {font-weight:720;color:var(--ink)}
+.energy-summary strong {font-size:clamp(1.5rem,3vw,2.2rem)}
+.plan {border-radius:5px}
+.plan h3 {font-size:1rem}
+.plan-price strong {font-size:clamp(1.3rem,2.4vw,1.74rem)}
+.increment strong {color:#984519}
+.plan-price>* {min-width:0}
+.plan-price {gap:.5rem}
+.plan-price span,.annual {font-size:.79rem}
+#shift-card {border-color:#a0bab3}
+#shift,#test-hours {accent-color:#0a6560;padding:.25rem 0;margin:0}
+#runtime {padding:1rem;background:#edf5f3;border:1px solid var(--border);border-radius:6px;margin:.7rem 0 .9rem}
+#runtime h3 {margin:0;font-size:1rem}
+#runtime label {margin-top:.55rem}
+#test-duration {float:right;font-weight:750;color:var(--green)}
+.ruler {display:flex;justify-content:space-between;font:600 .78rem var(--mono);color:var(--muted);margin-top:-.65rem}
+#test-result {font-size:.91rem;font-weight:550;line-height:1.55}
+#use-hours,#add-appliance {background:#145453;color:white}
+#use-hours:hover,#add-appliance:hover {background:#0b4042}
+.device {background:#f5f8f6}
+.device .fields>div {min-width:0;display:flex;flex-direction:column;justify-content:end}
+.device input[type=number] {padding-inline:.5rem}
+.device-total {font-weight:650}
+.appliance-search {margin-top:1rem;overflow-wrap:anywhere}
+.appliance-search p {max-width:85ch}
+.appliance-search button {display:block}
+.rate-notes {font-size:.88rem}
+.time-key span {background:#ebf2f1}
+.time-key span:first-child {background:#dcedfb}
+.time-key span:nth-child(2) {background:#ffebd8}
+@media(max-width:1040px) {
+  .instrument {grid-template-columns:1.05fr minmax(0,1fr)}
+  .nameplate {background-size:34% auto;padding-right:30%}
+  .nameplate h1 {font-size:clamp(2.6rem,4.75vw,3.2rem)}
+  .nameplate p:not(.eyebrow) {max-width:21ch}
+  .nameplate a {max-width:22ch}
+  #meter {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.85rem}
+  .bench-nav a {font-size:.87rem}
+}
+@media(max-width:850px) {
+  .workspace {grid-template-columns:minmax(0,1fr)}
+  .instrument {grid-template-columns:100%}
+  .nameplate {background-size:auto 97%;padding:1rem 38% 1rem 1.25rem}
+  .nameplate h1 {font-size:clamp(2.2rem,7.2vw,3.1rem)}
+  .nameplate p:not(.eyebrow) {font-size:1rem;margin:.45rem 0}
+  .nameplate .eyebrow {font-size:.7rem;margin-bottom:.4rem}
+  #meter {margin:0 .95rem .95rem;padding:.8rem;grid-template-columns: minmax(0,1fr) minmax(0,1.5fr)}
+  .gauge svg {max-width:9rem}
+  .gauge strong {font-size:1.2rem}
+  #meter-plan {font-size:1rem}
+  .bench-nav a {padding:.55rem .6rem}
+  .display label,#meter-title {font-size:.65rem}
+  #meter-title {margin-top:.45rem}
+}
+@media(max-width:540px) {
+  .topbar,main {padding-inline:.75rem}
+  .topbar {padding-block:.7rem}
+  .nameplate {padding:.85rem 33% .85rem 1rem;background-size:35% auto}
+  .nameplate a {font-size:.84rem;max-width:none}
+  .nameplate p:not(.eyebrow) {font-size:.98rem}
+  .nameplate .eyebrow {font-size:.62rem;letter-spacing:.08em;gap:.4rem}
+  .nameplate .eyebrow span {font-size:1.2rem}
+  #meter {margin:0 .66rem .66rem;padding:.65rem;gap:.65rem;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .gauge {padding:.35rem .12rem}
+  .gauge span {font-size:.69rem;line-height:1.2}
+  .gauge strong {font-size:1.12rem;margin-top:.16rem}
+  #meter-period {font-size:.72rem}
+  #meter-cost {font-size:1.55rem;padding:.15rem .4rem}
+  .bench-nav a {font-size:.81rem;min-height:42px;padding:.45rem}
+  .bench-nav {display:grid;grid-template-columns:1fr .9fr 1.2fr}
+  .bench-nav a:nth-child(4) {grid-column:1/3}
+  .energy-summary {gap:.55rem}
+  .plan {padding:.78rem}
+  .time-key {grid-template-columns:1fr}
+  .time-key span {display:flex;justify-content:space-between;align-items:center}
+  .time-key br {display:none}
+  #freshness {font-size:.81rem;line-height:1.4;padding:.55rem .65rem}
+  .fields.two,.device .fields {gap:.45rem}
+  #test-device,.fields input,.device input,#days,#region {padding-inline:.4rem}
+  .device {padding:.7rem}
+  #runtime {padding:.7rem}
+}
+@media(max-width:360px) {
+  .nameplate {padding-right:30%}
+  .nameplate h1 {font-size:1.9rem}
+  .nameplate .eyebrow {letter-spacing:.035em}
+  .gauge span {max-width:10ch}
+  .display label,#meter-title {font-size:.6rem}
+  #meter-plan {font-size:.84rem}
+  .device .fields {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .device .fields>div:last-child {grid-column:1/-1}
+  .plan-price {display:grid}
+  .increment {text-align:left}
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250" fill="none">
+  <defs>
+    <pattern id="sun" width="6" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 2h6" stroke="#ffd585" stroke-width="1.5"/>
+    </pattern>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#ffd178"/><stop offset="1" stop-color="#ec7332"/>
+    </linearGradient>
+    <g id="tower" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="4" d="M-44 0-14-126l-7-19 9-46H12l9 46-7 19L44 0M-36-32h72M-23-88h46M-14-126h28M-21-145h42M-12-191l12-18 12 18"/>
+      <path stroke-width="2" d="m-44 0 80-32-63-36 47-33-34-25 35-19-37-23 28-23M44 0l-80-32 63-36-47-33 34-25-35-19 37-23-28-23M0-145v-46"/>
+      <path stroke-width="3.5" d="M-56-145 0-166l56 21H-56ZM-47-174l34-14H13l34 14Z"/>
+      <path stroke-width="1.8" d="m-50-145 14-7 8 7 8-12m70 12-14-7-8 7-8-12m-21-17 14-14m-14 0 14 14M-53-145v12m106-12v12m-97-41v12m88-12v12"/>
+    </g>
+  </defs>
+  <circle cx="153" cy="123" r="87" fill="url(#dusk)"/>
+  <circle cx="153" cy="123" r="87" fill="url(#sun)"/>
+  <path fill="#42716e" d="m0 222 35-9 12-16 32 5 30-30 13-8 17 9 30-17 9 3 37-32 8 2 12-8 16 16 16-6 13 7v112H0Z"/>
+  <path fill="#214f51" d="m0 236 32-18 10 3 16-12 25 9 38-16 12 4 30-19 20 6 47-20 14 9 36-14v82H0Z"/>
+  <g transform="translate(66 222) scale(.42)" stroke="#153437"><use href="#tower"/></g>
+  <g stroke="#85aba1" stroke-width="1.5">
+    <path d="M-6 160Q17 188 47 154Q98 147 133 67M-6 174q20 18 49-8Q97 166 124 96M83 154q84 5 138-87 30 43 70 55M88 166q74 4 142-70 25 36 61 47"/>
+  </g>
+  <use href="#tower" transform="translate(177 229)" stroke="#112e34"/>
+  <path stroke="#112e34" stroke-width="2" d="M88 166q74 4 142-70 25 36 61 47M83 154q84 5 138-87 30 43 70 55"/>
+  <path stroke="#ffdf9d" stroke-width="2.8" stroke-linecap="round" d="M124 87v10m106-10v10M133 58v10m88-10v10"/>
+  <path fill="#102d32" d="M0 235l32-2 22-12 10 1 25-7 49 6 32-6 42 7 27-4 41-19v51H0Z"/>
+  <path fill="#fdd085" d="M237 199h7v4h-7Zm-11 0h6v4h-6ZM34 216h5v3h-5Zm28-10h6v3h-6Z"/>
+</svg>

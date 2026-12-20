@@ -1,12 +1,13 @@
+import { setupMeter } from './meter.mjs';
 import {providers,takeHeating,fridgeLink,fridgePair} from './handoffs.mjs';
 import {startComparison,displayComparison,showError} from './comparison.mjs';
 import { applianceWatts, applianceMatches } from './appliances.mjs';
-import { shiftPeak, calculate, deviceKwh, freshness, tieredFlatCrossover, scenarioFile, parseScenario, resultCsv } from './model.mjs';
+import { shiftPeak, calculate, deviceKwh, freshness, tieredFlatCrossover, scenarioFile, parseScenario, resultCsv } from './model.mjs?v=meter';
 const $ = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(value);
 const decimal = (value, places = 1) => new Intl.NumberFormat('en-CA', { maximumFractionDigits: places }).format(value);
 const storageKey = 'coolcode:tariffbench:scenario:v1';
-let rates, presets, lastResult, nextId = 1;
+let rates, updateMeter, presets, lastResult, nextId = 1;
 function el(tag, text, className) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; }
 function status(text) { $('status').textContent = text; }
 function addDevice(device = { name: 'My device', watts: 100, hours: 4, quantity: 1 }) {
@@ -55,12 +56,13 @@ function render() {
     $('validation').hidden = true; $('result-content').hidden = false;
     for (const id of ['save', 'export-json', 'export-csv']) $(id).disabled = false;
   } catch (error) {
-    lastResult = null; $('validation').textContent = error.message; $('validation').hidden = false; $('result-content').hidden = true;
+    lastResult = null; updateMeter(null); $('validation').textContent = error.message; $('validation').hidden = false; $('result-content').hidden = true;
     for (const id of ['save', 'export-json', 'export-csv']) $(id).disabled = true;
     for (const row of $('devices').children) row.querySelector('.device-total').textContent = 'Check the inputs above.';
     return;
   }
   const result = lastResult, s = result.scenario;
+  updateMeter(result);
   $('added-kwh').textContent = decimal(result.addedKwh, 2); $('total-kwh').textContent = decimal(result.totalKwh, 2);
   $('period-note').textContent = `${s.days}-day period${monthly ? ` · ${decimal(s.months, 2)} month(s) of basic charges` : ''} · ${s.taxPercent ? `${decimal(s.taxPercent, 2)}% simple tax adjustment` : 'before tax'} · CAD`;
   [...$('devices').children].forEach((row, i) => { row.querySelector('.device-total').textContent = `${decimal(deviceKwh(s.devices[i], s.days), 2)} kWh in this billing period`; row.querySelector('.remove').setAttribute('aria-label', `Remove ${s.devices[i].name || 'device'}`); });
@@ -136,7 +138,16 @@ async function appliances() {
   $('calculator').addEventListener('applied',compareLink);
   function search(){matches=applianceMatches(catalogue.records,$('appliance-query').value);$('appliance-model').replaceChildren();for(const r of matches.slice(0,200)){const o=el('option',`${r.brand} ${r.model} · ${r.annualKwh} kWh/year · ${r.type}`);o.value=r.id;$('appliance-model').append(o)}$('appliance-status').textContent=`${catalogue.count.toLocaleString()} Canadian-market records · captured ${catalogue.capturedAt.slice(0,10)} UTC · source updated ${catalogue.sourceUpdatedAt?.slice(0,10)||'not supplied'}. ${matches.length} matches; showing ${Math.min(matches.length,200)}. Refine a broad search.`;$('add-appliance').disabled=!matches.length;compareLink();}
   $('appliance-query').addEventListener('input',search);
-  $('add-appliance').addEventListener('click',()=>{const r=matches.find(x=>x.id===$('appliance-model').value);if(!r)return;addDevice({name:`${r.brand} ${r.model} · ${r.annualKwh} kWh/yr`,watts:applianceWatts(r.annualKwh),hours:24,quantity:1});render();status(`Added ${r.brand} ${r.model} using its ${r.annualKwh} kWh/year reference rating.`);});search();
+  $('add-appliance').addEventListener('click',()=>{
+    const r = matches.find(x=>x.id===$('appliance-model').value);
+    if (!r) return;
+    const before = $('devices').childElementCount;
+    addDevice({name:`${r.brand} ${r.model} · ${r.annualKwh} kWh/yr`,watts:applianceWatts(r.annualKwh),hours:24,quantity:1});
+    render();
+    $('appliance-added').textContent = before===$('devices').childElementCount ? 'Maximum 200 devices per scenario.' :
+      `Added ${r.brand} ${r.model} as device ${before + 1} using its ${r.annualKwh} kWh/year reference rating.`;
+  });
+  search();
   const params=new URLSearchParams(location.hash.slice(1));
   if(params.has('first') || params.has('second')){
     try {
@@ -167,9 +178,23 @@ async function appliances() {
 
 async function main() {
   [rates, presets] = await Promise.all(['rates.json', 'presets.json'].map(async path => { const response = await fetch(new URL(path, import.meta.url)); if (!response.ok) throw new Error(`Could not load ${path} (${response.status}).`); return response.json(); }));
+  updateMeter=setupMeter(rates);
+  // Keep model and heating fragments intact when moving around this page.
+  for (const link of document.querySelectorAll('.bench-nav a,.jump,.nameplate a')) {
+    link.addEventListener('click',event=>{
+      if (event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button) return;
+      const target=$(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+    });
+  }
   presets.forEach((preset, index) => { const option = el('option', preset.name); option.value = String(index); $('preset').append(option); });
   $('calculator').addEventListener('submit', event => event.preventDefault());
-  $('calculator').addEventListener('input', render);
+  $('calculator').addEventListener('input', event=>{
+    if (!event.target.closest('#runtime') && event.target.id!=='shift') render();
+  });
   $('add-device').addEventListener('click', () => { addDevice(presets[Number($('preset').value)]); render(); });
   $('save').addEventListener('click', () => run(() => { localStorage.setItem(storageKey, scenarioFile(readScenario(), rates)); status('Scenario saved in this browser. It will only be restored when you choose Restore saved.'); }));
   $('restore').addEventListener('click', () => run(() => { const text = localStorage.getItem(storageKey); if (!text) return status('No saved scenario in this browser.'); const file = parseScenario(text); applyScenario(file.scenario); status(`Saved scenario restored.${file.rateEdition !== rates.edition ? ' Results use the current displayed rate edition, not the saved edition.' : ''}`); }));
