@@ -1,7 +1,7 @@
 {
   "id": "tariffbench",
   "title": "Tariff Bench",
-  "description": "Estimate the electricity cost of appliances and devices with BC Hydro, Manitoba Hydro, SaskPower or Nova Scotia Power rates.",
+  "description": "Compare Ontario electricity plans using Green Button data or an EV schedule. Check device costs in BC, Manitoba, Saskatchewan and Nova Scotia.",
   "category": "money",
   "tags": [
     "electricity",
@@ -10,7 +10,14 @@
     "Nova Scotia",
     "calculator",
     "Manitoba",
-    "Saskatchewan"
+    "Saskatchewan",
+    "Ontario",
+    "TOU",
+    "ULO",
+    "tiered rates",
+    "Green Button XML",
+    "hydro bill",
+    "EV charging"
   ],
   "icon": "wallet",
   "url": "/tariffbench/",
@@ -19,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Manually reviewed utility tariffs in four provinces. ENERGY STAR Canadian-market refrigeration ratings are checked monthly. Household inputs stay in the browser.",
+    "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly.",
     "cadence": "Monthly appliance checks; tariffs reviewed manually"
   },
   "use_cases": [
@@ -30,6 +37,10 @@
     {
       "path": "saskpower-electricity-cost/",
       "title": "SaskPower residential electricity bill example"
+    },
+    {
+      "path": "ontario/",
+      "title": "Ontario hydro plans with Green Button and EV charging"
     }
   ]
 }

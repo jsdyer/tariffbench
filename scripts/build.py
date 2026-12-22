@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from search_metadata import add_search_metadata
+from ontario import write_ontario
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -94,6 +95,7 @@ The device runs for 24 hours each day. Its 0.060 kW × 24 × 30 adds 43.2 kWh, b
         (folder / 'index.html').write_text(page, encoding='utf-8')
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
     if on_coolcode:
+        ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'ontario/'
         ET.ElementTree(sitemap).write(stage / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
 
@@ -132,6 +134,7 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
+        write_ontario(stage, tool, on_coolcode, reporting)
         write_prairie_examples(stage, tool, on_coolcode)
         (stage / ".nojekyll").touch()
         if output.exists():

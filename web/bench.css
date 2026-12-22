@@ -199,3 +199,9 @@ button:hover {background:#e1f1ed}
   .plan-price {display:grid}
   .increment {text-align:left}
 }
+
+.on-strip{margin:1em 0;padding:1em 1.15em;display:flex;align-items:center;gap:.9em;flex-wrap:wrap;background:#112e49;color:white;border-radius:.75em}
+.on-strip div{flex:1 1 24rem}
+.on-strip span{display:block;color:#d7ebf8;font-size:.92rem}
+.on-strip a{background:#ffd477;color:#102940;padding:.65em .9em;font-weight:700;border-radius:.45rem}
+@media print{.on-strip{display:none}}

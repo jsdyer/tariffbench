@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ON_DESCRIPTION}}">
+<title>Ontario hydro calculator · Compare TOU, Tiered and ULO with Green Button | Tariff Bench</title>
+<meta name="theme-color" content="#0b2842">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="night.css">
+<script type="module" src="app.mjs"></script>
+{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a href="#main" class="skip">Skip to comparison</a>
+<nav aria-label="Navigation"><a href="../">← Tariff Bench</a><a href="#rates">Rate sheet</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
+<main id="main">
+<header>
+<div class="intro">
+<p class="tag">Ontario &nbsp; / &nbsp; Household electricity</p>
+<h1>Which hydro plan <br>costs less?</h1>
+<p>Try the same EV charge at dinner and at midnight. Or use your own meter readings to compare all three plans, with or without a car.</p>
+</div>
+<img width="520" height="262" src="night.svg" alt="">
+</header>
+<noscript><p>Enable JavaScript for local calculations. The worked example, electricity prices and utility links are available below.</p></noscript>
+<div id="app" hidden>
+<section class="feed" aria-label="Meter data">
+<div><b id="feed">Sample household</b><span id="coverage"></span></div>
+<div class="actions">
+<button id="reset" hidden>Clear file</button>
+<button id="open" class="primary">Open XML or CSV</button>
+<input type="file" id="file" accept=".csv,.xml,text/csv,application/xml,text/xml" hidden>
+</div>
+</section>
+<div class="preface">
+<p>Files stay in this tab. <a href="#format">How to get your hourly data</a></p>
+<p id="calendar"></p>
+</div>
+<p id="importError" role="alert" class="alert" hidden></p>
+<details id="report" hidden>
+<summary id="count"></summary>
+<p id="quality"></p>
+<ul id="skipped"></ul>
+<button id="extract">Export original hours</button>
+<p class="sub">Includes complete hours from partial months. Omits missing or incomplete hours. No EV adjustment or identifiers.</p>
+</details>
+<div class="desk" id="desk">
+<a class="quick" href="#summary" id="quick"><span id="shortPlan"></span><strong id="shortCost"></strong></a>
+<section class="sheet controls">
+<div class="tag">01 · Scenario</div>
+<h2>Set the schedule</h2>
+<label for="month">Period to compare</label>
+<select id="month"></select>
+<label for="mode">Household use</label>
+<select id="mode">
+<option value="base">As recorded</option>
+<option value="add">Add EV charging</option>
+<option value="move">Move evening use</option>
+</select>
+<div id="settings">
+<label for="days">Days per week</label>
+<select id="days"><option value="12345">Monday to Friday</option><option value="135">Mon, Wed, Fri</option><option value="24">Tue, Thu</option><option value="06">Weekends</option><option value="0123456">Every day</option></select>
+<div class="pair">
+<div><label for="kwh">kWh per session</label><input id="kwh" type="number" value="12" min="0.1" max="150" step=".1" inputmode="decimal"></div>
+<div><label for="duration">Duration</label><select id="duration"></select></div>
+</div>
+<label class="slot" for="start">Start time <output for="start duration" id="window"></output></label>
+<input id="start" min="0" max="22" step="1" value="0" type="range">
+<div class="switch"><button id="night">Midnight</button><button id="dinner">5 pm</button></div>
+<p id="detail" class="sub"></p>
+</div>
+<p id="note" class="sub"></p>
+<p id="power" hidden class="sub caution"></p>
+<a href="/carbench/electric-car-ratings.html">Look up EV energy ratings →</a>
+</section>
+<section id="summary" class="sheet summary" aria-label="Comparison results">
+<div class="tag">02 · Energy charges in CAD</div>
+<p id="invalid" class="alert" role="alert" hidden></p>
+<div id="totals">
+<div role="status" aria-live="polite" aria-atomic="true"><h2 id="verdict"></h2><p id="caption"></p></div>
+<div id="ranked"></div>
+<div id="tip"></div>
+<p class="sub" id="crossover"></p>
+<p class="sub" id="unitNote"></p>
+</div>
+<p class="sub">Uses the November 2026 price sheet throughout. Excludes delivery, regulatory charges, adjustments, rebates and tax. <a href="#rates">Check the assumptions</a></p>
+</section>
+<section id="profile" class="sheet">
+<div class="tag">03 · Follow the hours</div>
+<h2>Where does overnight pricing help?</h2>
+<p id="balance"></p>
+<div class="legend"><span>ULO costs less</span><span>ULO costs more</span><span>Same price</span></div>
+<div id="bars" aria-hidden="true"></div>
+<div class="ticks" aria-hidden="true"><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div>
+<label for="hour" class="slot">Inspect an hour <output id="picked" for="hour"></output></label>
+<input type="range" min="0" max="23" step="1" value="17" id="hour">
+<p id="readout" role="status"></p>
+<p class="sub">Each bar adds up the kWh in one local clock hour across your selected days. Colour compares the cost with time-of-use (TOU). Select a bar or move the slider.</p>
+<details><summary>Read the hourly totals as a table</summary>
+<div class="wrap" tabindex="0"><table>
+<thead><tr><th>Start</th><th>Original kWh</th><th>Scenario kWh</th><th>ULO − TOU</th></tr></thead>
+<tbody id="audit"></tbody>
+</table></div>
+</details>
+</section>
+<section class="sheet" id="breakdown">
+<div class="tag">04 · Check the math</div>
+<h2>Plan details</h2>
+<p id="best"></p>
+<div class="wrap" tabindex="0"><table>
+<caption>Energy cost by calendar month</caption>
+<thead><tr><th>Month</th><th>kWh</th><th>TOU</th><th>Tiered</th><th>ULO</th></tr></thead>
+<tbody id="byMonth"></tbody>
+</table></div>
+<details><summary>Show kWh and cost by price band</summary>
+<div class="wrap" tabindex="0"><table>
+<thead><tr><th>Band</th><th>kWh</th><th>¢/kWh</th><th>Cost</th></tr></thead>
+<tbody id="byBand"></tbody>
+</table></div>
+</details>
+<div class="actions exports"><button id="csv" class="primary">Hourly CSV</button><button id="print">Print</button></div>
+<p class="sub">Export includes the current scenario for complete selected months. Choose “As recorded” for original hourly kWh. Treat these files as private.</p>
+</section>
+</div>
+</div>
+<p id="loading" role="status"></p>
+<section class="sheet guide" id="format">
+<h2>Bring your Green Button data</h2>
+<ol>
+<li>Sign in to your utility and find <a href="https://www.oeb.ca/consumer-information-and-protection/green-button">Green Button</a>. Choose <strong>Download My Data</strong> and select hourly electricity use for one meter. Pick a full year if you can.</li>
+<li>Unzip the file first. Open the usage XML here, or use a <a href="sample.csv" download>sample CSV</a> as a template. Files up to 32 MiB are processed on this device.</li>
+<li>Check how many full months passed. Compare “As recorded” first. If the charging is already in your file, adding an EV would count it twice.</li>
+</ol>
+<details><summary>Formats, missing hours and meter privacy</summary>
+<p>Use one forward-consumption electricity channel. Green Button interval data must use Wh with a power-of-ten multiplier. This comparison excludes net metering, generation, demand and cumulative readings. Utilities use different formats. If XML is unsupported, use the CSV layout below.</p>
+<p>CSV columns are <code>start,kWh</code> or <code>start,Wh</code>. Use the start of the hour, such as <code>2026-11-01T01:00:00-04:00</code>, a UTC timestamp ending in Z, or Unix seconds. For sub-hourly data, add a third column named <code>duration</code> in seconds. Use whole intervals that divide the hour evenly.</p>
+<p>Aligned shorter readings are summed. Duplicates and overlaps stop the import. An incomplete month is listed separately and excluded. No missing hour is filled with zero. The Toronto clock includes the repeated autumn hour and skips the missing spring hour. Use only meters on this local clock.</p>
+<p>The original file, readings and settings stay in this tab. Clear the file or reload to reset. The public example links below always open the sample. The site loads its shared search and aggregate visit counter separately. Neither receives your file or meter data. Exports contain timestamps and usage, with no account identifiers.</p>
+</details>
+</section>
+<section class="sheet guide" id="rates">
+<h2>Ontario residential electricity prices</h2>
+<p>For households on the Ontario Energy Board’s Regulated Price Plan. The comparison applies one price sheet to all selected usage, including past years. Your bill may have used other prices or billing dates.</p>
+{{RATE_TABLE}}
+<h3>How the clock changes the price</h3>
+<p><b>Time-of-use</b> has off-peak prices from 7 pm to 7 am, all weekend and on observed holidays. On weekdays in winter, peak hours run 7–11 am and 5–7 pm. In summer the peak is 11 am–5 pm. Other hours are mid-peak.</p>
+<p><b>Ultra-low overnight</b> runs from 11 pm to 7 am every day. The weekday peak runs 4–9 pm. Other weekday hours are mid-peak. Weekends and holidays get off-peak prices outside the night window.</p>
+<p><b>Tiered</b> uses a monthly allowance. Winter runs November through April, summer May through October. Each complete calendar month gets its own allowance. Your utility’s bill cycle and adjustments can change these figures. Costs use unrounded kWh, with totals and differences rounded separately.</p>
+<p>Review the <a href="https://www.oeb.ca/rates-and-your-bill/electricity-rates">Ontario Energy Board prices</a>, <a href="https://www.oeb.ca/rates-and-your-bill/electricity-rates/time-use-holiday-schedule">holiday calendar</a> and <a href="https://www.oeb.ca/_html/calculator/en/electricity/res/">official bill calculator</a> before changing plans.</p>
+</section>
+<section class="sheet guide">
+<h2>One car, two charging times</h2>
+<p>Our fictional Ontario home uses 665.56 kWh in November 2026, including a steady extra 650 W from midnight to 7 am. A car adds 12 kWh on each of 21 weekdays, for 917.56 kWh in all.</p>
+<p>Charging at 5 pm makes Tiered the cheapest at $102.77. Starting at midnight instead puts ultra-low overnight first at $98.36. Compare the same car and the same total electricity use in both examples.</p>
+<div class="actions"><a href="#evening" data-demo="evening">Try 5 pm</a><a href="#overnight" data-demo="overnight">Try midnight</a><a href="#household" data-demo="household">Without the car</a></div>
+</section>
+</main>
+<footer><a href="../">Other provinces and device costs</a><a href="{{SOURCE_URL}}">Method and code</a>{{ISSUE_LINK}}</footer>
+</body>
+</html>

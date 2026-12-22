@@ -8,6 +8,7 @@ import shutil
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
+from browser_ontario import check_ontario
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,7 +28,7 @@ def main():
         try:
             with sync_playwright() as p:
                 options = {"executable_path": os.environ["CHROMIUM_PATH"]} if os.environ.get("CHROMIUM_PATH") else {}
-                browser = p.chromium.launch(**options)
+                browser = p.chromium.launch(args=["--disable-gpu"], timeout=90000, **options)
                 page = browser.new_page(viewport={"width": 1280, "height": 1000}, accept_downloads=True)
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -106,10 +107,10 @@ def main():
                 assert page.locator('#devices .device').count()==before+1
                 assert 'Added' in page.inner_text('#appliance-added')
                 assert 'kWh/yr' in page.locator('#devices .device').last.locator('[data-key="name"]').input_value()
-                page.screenshot(path=str(screenshots / 'desktop.png'), full_page=True)
+                page.screenshot(path=str(screenshots / 'desktop.png'), full_page=True, timeout=120000)
                 page.set_viewport_size({'width': 390, 'height': 844})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
-                page.screenshot(path=str(screenshots / 'mobile.png'), full_page=True)
+                page.screenshot(path=str(screenshots / 'mobile.png'), full_page=True, timeout=120000)
                 sample = json.loads((ROOT / 'dist/data/appliances.json').read_text())['records'][0]
                 page.goto(f"http://127.0.0.1:{server.server_port}/tariffbench/?from=label#appliance={sample['id']}")
                 page.wait_for_function("model => document.querySelector('#devices [data-key=name]')?.value.includes(model)", arg=sample['model'])
@@ -153,6 +154,8 @@ def main():
                 assert page.url==base and page.input_value('#region')=='mb'
                 assert not page.evaluate("sessionStorage.getItem('coolcode:tariffbench:heat-v1')")
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.set_viewport_size({'width':1280,'height':980})
+                check_ontario(page, base, screenshots)
                 assert not errors, errors
                 browser.close()
             print('Browser checks passed: rates, tiers, invalid states, provider switch, custom devices, save/load, JSON/CSV and mobile layout')

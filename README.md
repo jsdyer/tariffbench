@@ -2,11 +2,23 @@
 
 [Open the electricity cost calculator](https://coolcode.ca/tariffbench/).
 
+[Compare Ontario electricity plans with Green Button XML, hourly CSV or a sample EV](https://coolcode.ca/tariffbench/ontario/).
+
 Estimate how much your NAS, desktop, heater or other device adds to the household electricity bill. Compare BC Hydro tiered and flat residential service, with optional time-of-day overlays, or calculate Manitoba Hydro, SaskPower and Nova Scotia Power standard residential service. No account, API key, file upload or installation is required.
 
 <!-- coolcode:guide -->
-Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check. Find a similar refrigerator in Appliance Plate and bring both labels back for a side-by-side bill comparison. You can also price a heating range from Heat Bench.
+In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks.
 <!-- /coolcode:guide -->
+
+## Ontario hourly comparison
+
+Try [5 pm](https://coolcode.ca/tariffbench/ontario/#evening) or [midnight](https://coolcode.ca/tariffbench/ontario/#overnight). A fictional home uses 665.56 kWh in November 2026, including 650 W between midnight and 7 am. Add 12 kWh from the wall on each of 21 weekdays for a 917.56 kWh month. Starting the two-hour charge at 5 pm costs $184.04 on ULO. At midnight that drops to $98.36. Tiered stays at $102.77. The prices exclude delivery, regulation, corrections, tax and rebates. They do not establish plan eligibility.
+
+- [OEB residential rates](https://www.oeb.ca/rates-and-your-bill/electricity-rates), [observed holidays](https://www.oeb.ca/rates-and-your-bill/electricity-rates/time-use-holiday-schedule) and [official bill calculator](https://www.oeb.ca/_html/calculator/en/electricity/res/). Apply the November 1, 2026 energy prices to **all** complete selected months. This is a comparison using one tariff edition, including for earlier usage. Tiered allowances reset each calendar month. The utility's cycle can differ.
+- [Green Button](https://www.oeb.ca/consumer-information-and-protection/green-button) exports should contain one electricity interval import meter. Unzip before opening. The parser accepts ESPI watt-hours (unit 72) with a power-of-ten multiplier. Reject ambiguous consumption channels, unsupported units, invalid intervals and duplicates. Flag available meter quality codes. Check estimates against the utility’s own records.
+- CSV uses interval starts with a UTC offset, Z or Unix seconds, in columns <code>start,kWh</code> or <code>start,Wh</code> followed by an optional <code>duration</code> column in seconds. Default is 3600 seconds. See the [synthetic example](https://coolcode.ca/tariffbench/ontario/sample.csv). Full, aligned shorter intervals are combined into clock hours. The file limit is 32 MiB. Only Toronto local time is supported. The holiday calendar covers 2025–27. Transition months contain 23- or 25-hour days. Months with gaps remain excluded even if missing hours are off-peak. Separate original-hour export retains all complete hours, including complete hours in partial months.
+- The EV uses a fixed kWh per session from the wall, divided among actual local hours, with time changes explicitly marked. Selected days include observed holidays. Test real equipment limits separately. Moving use takes a proportional share from 16:00–21:00 on each selected day, capped at available consumption, into the early morning of **that same day**. Changing a scenario never edits the meter file. ULO crossover tests 0.1 kWh increments up to 150 kWh and uses each month's separate tier threshold.
+- The public preset links accept <code>#evening&amp;kwh=12.5</code> and <code>#overnight&amp;kwh=12.5</code> for 0.1–150.0 kWh from a public example. No visitor file or adjusted value is put into a link. The companion Ontario car comparison can reuse the same static edition and model. Live meter or account access is never requested.
 
 ## Meter and runtime preview
 
@@ -45,9 +57,13 @@ Official sources are linked in `web/rates.json` and in the tool: [BC electric ta
 
 ## Privacy
 
+Ontario meter files are parsed in tab memory only. Clear the file or reload to reset. The app never requests utility credentials or transmits interval readings. A downloaded hourly CSV contains dates and usage. Treat it as private. The Ontario application loads its static code, illustration, shared site helpers and reviewed electricity rate sheet.
+
 The application fetches its public `rates.json` and `presets.json`, then calculates locally. Private values and imported files stay local. Links to Appliance Plate carry the provider region and public model IDs. A namespaced browser-storage key, `coolcode:tariffbench:scenario:v1`, is written only by **Save on this device**, read only by **Restore saved**, and removed by **Delete saved**. Files you export contain your entered device names and usage. The common CoolCode aggregate visit counter does not receive calculator inputs.
 
 ## Expand or customize
+
+For the Ontario page, verify OEB rates, winter/summer periods and all observed holidays before editing <code>web/ontario/edition.json</code>. Keep prior source dates in Git. Match the sample month to its actual calendar, update period logic in <code>web/ontario/model.mjs</code> when needed, then update the worked examples in the page, README, sample CSV and tests together. Check the public sample handoff as well as the bill and chart. The builder adds the Ontario route to the project sitemap. No credentials, scheduled collection, new Worker or external meter connection are needed. The monthly appliance job stays unchanged.
 
 1. Edit `web/presets.json` to add or change suggested devices. Wattages are explicitly editable illustrations. Visitors can already add custom devices without editing this file (up to a defensive 200-row limit).
 2. For tariff updates, review the official customer pages **and** applicable tariff schedules/riders. Edit `web/rates.json`; record the true effective dates, a new `edition`, genuine `reviewed_at`, and a conservative `valid_through`. Never refresh these fields merely because a build succeeded. Keep earlier editions accessible in Git history.
