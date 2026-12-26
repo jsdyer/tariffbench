@@ -28,6 +28,11 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Test the builder
         run: python3 -m unittest discover -s tests -v
+      - name: Test Appliance Plate
+        working-directory: merged/applianceplate
+        run: |
+          python3 -m unittest discover -s tests -v
+          node --test tests/*.test.mjs
       - name: Refresh Canadian-market appliance catalogue
         id: appliances
         if: github.event_name != 'pull_request' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || hashFiles('web/data/appliances.json') == '')
@@ -60,6 +65,9 @@ jobs:
         run: |
           python3 -m pip install -r tests/browser-requirements.txt
       - name: Check application in a browser
+        run: CHROMIUM_PATH="$(command -v google-chrome)" python3 tests/browser_smoke.py
+      - name: Check Appliance Plate with its local backup
+        working-directory: merged/applianceplate
         run: CHROMIUM_PATH="$(command -v google-chrome)" python3 tests/browser_smoke.py
       - name: Save browser screenshots
         if: always()

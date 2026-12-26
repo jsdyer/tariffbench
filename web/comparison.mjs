@@ -25,7 +25,7 @@ export function displayComparison(rates,scenario) {
   root.hidden=false;
   const region=$('region').selectedOptions[0].textContent;
   const back=el('a',heat?'Open Heat Bench':'Compare these two labels in Appliance Plate');
-  back.href=heat?'/heatbench/':'/applianceplate/?region='+scenario.region+'#a='+request.ids[0]+'&b='+request.ids[1];
+  back.href=heat?'/heatbench/':'/tariffbench/applianceplate/?region='+scenario.region+'#a='+request.ids[0]+'&b='+request.ids[1];
   back.referrerPolicy='no-referrer';
   $('estimate-title').textContent='SEPARATE DEVICE ESTIMATE';
   const edit=el('button','Change provider, billing days or household use ↓');

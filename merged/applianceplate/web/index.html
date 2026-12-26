@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-CA" data-theme="lagoon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>Compare Canadian refrigerator energy labels and annual costs · CoolCode</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./showdown.css">
+  <script type="module" src="./app.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <h1>{{TITLE}}</h1>
+    <p class="intro">{{DESCRIPTION}}</p>
+    {{COMMITMENTS}}
+    <nav id="appliance-nav" aria-label="Appliance Plate">
+      <button id="play-fridge" hidden>Fridge game</button>
+      <button id="find-fridge" hidden>Find a model ↓</button>
+      <a href="./benchmarks/">2016 labels</a>
+      <a href="/tariffbench/">Tariff Bench</a>
+    </nav>
+    <section id="showdown" hidden aria-labelledby="challenge">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <symbol id="supper" viewBox="0 0 170 234">
+            <path d="M8 209h22v20H8zm132 0h22v20h-22" fill="#20354a"/>
+            <rect x="1" y="2" width="168" height="220" rx="16" fill="#213949"/>
+            <rect x="6" y="7" width="158" height="210" rx="12" fill="#faf3d5"/>
+            <rect x="15" y="17" width="140" height="185" rx="8" fill="#94cbd4"/>
+            <path d="M19 25h132v168H19z" fill="#d6f4ef"/>
+            <path d="M20 25h131v12H20zm0 55h131v11H20zm0 61h131v12H20z" fill="#b6e2de"/>
+            <path d="M27 46h30v30H27z" fill="#fff"/>
+            <path d="M27 46l7-12h17l6 12zm0 10h30v14H27" fill="#408cca"/>
+            <path d="M32 34h21" stroke="#fff" stroke-width="5"/>
+            <path d="M42 58q10 9 0 11-9-1 0-11" fill="#fff"/>
+            <g fill="#f68644">
+              <rect x="66" y="48" width="28" height="29" rx="5"/>
+              <path d="M70 44h20v7H70z"/>
+            </g>
+            <path d="M68 43h24" stroke="#92353b" stroke-width="6"/>
+            <path d="M66 55h28v15H66z" fill="#fff0c7"/>
+            <circle cx="80" cy="62" r="5" fill="#de6439"/>
+            <path d="M102 63l29-15 13 16v12h-42Z" fill="#ffb437"/>
+            <path d="M102 63l29-15 13 16Z" fill="#ffdc6b"/>
+            <g fill="#dd8124"><circle cx="109" cy="69" r="3"/><circle cx="133" cy="72" r="5"/></g>
+            <g fill="#e24938"><circle cx="40" cy="120" r="15"/><circle cx="62" cy="122" r="13"/></g>
+            <path d="M39 110l-8-7 8 2 4-7 1 9 8 3zm21 3-4-8 7 3 6-4-2 8" fill="#217253"/>
+            <path d="M22 123h57l-9 13H29z" fill="#1c8392"/>
+            <path d="M89 134V99h16v35zm34 0v-34h13v34z" stroke="#0d6c5d" stroke-width="6" fill="#198964" stroke-linejoin="round"/>
+            <path d="M97 96V84m32 14V87" stroke="#246652" stroke-width="10"/>
+            <path d="M84 108h26v16H84zm34 0h23v16h-23z" fill="#ffdc71"/>
+            <g fill="#59aa45">
+              <circle cx="41" cy="169" r="13"/><circle cx="59" cy="166" r="15"/><circle cx="73" cy="172" r="11"/>
+            </g>
+            <path d="M40 167l20 18-2-22m1 21 16-14" stroke="#98d268" stroke-width="7" fill="none"/>
+            <path d="M89 191q-4-9 23-32 14-6 15 6-4 18-38 26zm20 3q-4-7 24-27 15 1 5 17" fill="#fa7d26"/>
+            <path d="M120 163l9-13v12l11-3m-1 12 9-12" stroke="#207453" stroke-width="6" fill="none"/>
+            <path d="M15 172h140v28H15z" fill="#d9fcff" opacity=".58"/>
+            <path d="M15 76h140M15 137h140M15 172h140M15 197h140" stroke="#518592" stroke-width="5"/>
+          </symbol>
+          <symbol id="door" viewBox="0 0 170 234">
+            <rect x="2" y="3" width="166" height="216" rx="14" fill="currentColor" stroke="#142f42" stroke-width="5"/>
+            <path d="M11 61V21q0-9 10-9h121" fill="none" stroke="#fff" stroke-opacity=".52" stroke-width="6" stroke-linecap="round"/>
+            <path d="M5 70h160" stroke="#153449" stroke-width="5"/>
+            <path d="M20 33h8v21h-8zm0 58h8v46h-8z" fill="#fff" stroke="#1b3948" stroke-width="4" stroke-linejoin="round"/>
+            <g transform="rotate(9 100 118)">
+              <path fill="#143948" opacity=".25" d="M77 91h57v66H77z"/>
+              <path fill="#fffadc" d="M73 87h57v66H73z"/>
+              <path fill="#ffb000" d="M102 96l-17 27h14l-4 22 22-32h-15l9-17Z" stroke="#663912" stroke-width="2"/>
+              <circle cx="100" cy="87" r="7" fill="#15445e"/>
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="pantry">
+        <div id="duel"></div>
+        <small>Illustrations scaled by capacity · Rated kWh per year</small>
+      </div>
+      <div class="board">
+        <label class="round-picker"><span>Round</span><select id="rounds"></select></label>
+        <p id="stale" role="status" hidden></p>
+        <h2 id="challenge" tabindex="-1">Which fridge uses more electricity?</h2>
+        <div id="pick-higher">
+          <p>Guess the higher annual rating. Open the doors to see both labels.</p>
+          <div class="answers">
+            <button id="pick-a">A</button><button id="pick-tie">Tie</button><button id="pick-b">B</button>
+          </div>
+        </div>
+        <div id="payoff" hidden>
+          <p id="contrast"></p>
+          <div id="price-game">
+            <label for="game-rate">¢/kWh</label><input type="number" inputmode="decimal" id="game-rate" min="0" max="1000" step=".01" value="15">
+            <strong id="annual-gap" aria-live="polite"></strong>
+          </div>
+          <p id="rate-note">Example electricity price in CAD. Actual use varies.</p>
+          <p><a id="winner-bill" referrerpolicy="no-referrer"></a></p>
+          <div class="pair-actions"><button id="another">Next round →</button><button id="use-pair">Compare costs ↓</button></div>
+        </div>
+        <div class="more-game">
+          <button id="random">Surprise me</button>
+          <button id="again" hidden>Guess again</button>
+          <button id="send-pair">Copy link</button>
+        </div>
+        <p id="copied" role="status"></p>
+        <input id="manual-link" aria-label="Select and copy the game link" readonly hidden>
+      </div>
+      <div class="fridge-foot">
+        <a href="https://data.energystar.gov/d/p5st-her9">ENERGY STAR</a>
+        <span id="edition-tag"></span>
+        <span>Compare size, layout and features before choosing a fridge.</span>
+      </div>
+    </section>
+
+    <h2 id="calculator-title">Fridge cost calculator</h2>
+    <p id="edition" role="status">Opening the Canadian-market model list…</p>
+    <noscript>Enable JavaScript to compare labels. The ENERGY STAR dataset is linked below.</noscript>
+    <div id="work" hidden>
+    <p id="origin-note" role="status" hidden></p>
+    <nav class="quick" aria-label="Jump to comparison" id="quick" hidden>
+      <span id="annual-summary"></span>
+      <button type="button" data-go="prices">Compare costs ↓</button>
+      <button type="button" data-go="repair" id="repair-jump">Repair or replace? ↓</button>
+    </nav>
+    <section class="panel" id="lookup"><h2>Find the model on the label</h2>
+    <p>Keep the suffix. A star or # in a listed model can stand for a variant. Check the exact product record before treating it as a match.</p>
+    <div class="pair"><div><label>Find appliance A<input type="search" id="qa" placeholder="Brand, model or record number"></label><label>Model A<select id="a"></select></label><small id="na"></small></div>
+    <div><label>Find appliance B<input type="search" id="qb" placeholder="Leave blank to browse"></label><label>Model B<select id="b"></select></label><small id="nb"></small></div></div>
+    <div class="actions"><label><input type="checkbox" id="similar" checked> Match A’s type and stay within <span id="tolerance"></span> of its volume</label><button id="swap" title="Exchange the models and reverse the purchase price difference">Swap A and B</button><button id="play-pair" hidden>Quiz this pair ↑</button><button id="reset">Restore example</button></div>
+    <p id="missing" role="status"></p></section>
+    <div id="results">
+    <div class="split"><section class="panel dark"><p class="tag">Two labels / one electricity price</p>
+    <svg id="cabinets" viewBox="0 0 500 300" role="img" aria-label="Two illustrative cabinets. Their drawn volumes scale with listed capacity."></svg>
+    <div class="models" id="models"></div><p class="note">Cabinet size represents capacity. Door drawings illustrate layout and do not show the actual product.</p></section>
+    <section class="panel" id="prices" tabindex="-1"><h2>Try your own prices</h2>
+    <label>Electricity (Canadian cents per kWh)<input type="number" id="rate" min="0" max="1000" step="0.01" value="15"></label>
+    <label>How many years?<input type="number" id="years" min="1" max="40" value="10"></label>
+    <label>Purchase price of B minus A (CAD)<input type="number" id="extra" min="-100000" max="100000" step="0.01" value="100"></label>
+    <p class="note">Enter a negative amount if B costs less up front. Both appliances are assumed to last the full period.</p>
+    <div id="verdict" aria-live="polite"></div><a id="share">Link to this comparison</a></section></div>
+    <section class="panel" id="repair" tabindex="-1" hidden>
+    <h2>Is it worth fixing A?</h2>
+    <p id="repair-rating"></p>
+    <p><a id="repair-pair" referrerpolicy="no-referrer">Compare repair and replacement in Repair Receipt →</a></p>
+    <p class="note">Only the two public model IDs and energy ratings carry over. Enter your quote, the full replacement price, electricity rate and expected lifetimes there. Check dimensions and installation requirements before choosing a replacement.</p>
+    </section>
+    <section class="panel" id="tariffs">
+    <h2>How much would each add to your bill?</h2>
+    <p>Compare the two models separately using your utility’s tariff. Tariff Bench can account for tier changes and time-of-day prices in BC.</p>
+    <label>Electricity provider<select id="area">
+    <option value="bc">British Columbia · BC Hydro</option><option value="mb">Manitoba · Manitoba Hydro</option>
+    <option value="sk">Saskatchewan · SaskPower</option><option value="ns">Nova Scotia · Nova Scotia Power</option>
+    </select></label>
+    <p><a id="bill-pair" referrerpolicy="no-referrer" hidden>Compare both in Tariff Bench →</a></p>
+    <p id="bill-note" class="note"></p>
+    </section>
+    <section class="panel" id="timeline"><h2>When does the choice pay off?</h2>
+    <p>Each point shows B’s cumulative cost minus A’s. Above zero, A costs less. Below zero, B costs less. Select a year to read the difference.</p>
+    <svg id="plot" viewBox="0 0 600 215" role="img" aria-label="Cumulative difference in Canadian dollars"></svg>
+    <label>Inspect year <output id="yearText"></output><input type="range" id="cursor" min="0" max="10" value="10"></label><p id="reading"></p></section>
+    </div></div>
+    <section class="panel"><h2>Older appliance? Try the 2016 rating ranges.</h2><p>Look up the historical lower and upper label ratings by appliance type and size, then compare your own label and annual cost.</p><p><a href="./benchmarks/">Explore all 137 historical classes →</a></p></section>
+    <details><summary>Sources, calculation and limits</summary>
+    <p>The <a href="https://data.energystar.gov/d/p5st-her9">ENERGY STAR dataset</a> covers certified refrigeration records listing Canada among their markets. Some listings are coolers or freezers. A listing does not guarantee availability. The certification date belongs to the product record.</p>
+    <p>Annual cost equals rated kWh times your cents per kWh divided by 100. The comparison holds that price constant and excludes repairs, financing, fixed charges and differences in actual use. One cubic foot is about 28.317 litres. A similar volume does not guarantee the same features or fit.</p>
+    <p>Model searches and guesses stay in your browser. A game link includes only the model IDs and whether to reveal the answer. A comparison link includes both product IDs and your assumptions. The <a href="/tariffbench/data/appliances-status.json">catalogue receipt</a> gives the download date and checksum. Tariff Bench can use a selected rating with its regional plans.</p></details>
+    <p>Try the shorter <a href="/topics/how-canada-works/applianceplate/">How Canada Works fridge experiment</a> or open <a href="/tariffbench/">Tariff Bench</a>.</p>
+    <!-- label-links -->
+    <!-- common-use-links -->
+  </main>
+  <footer><a href="{{SOURCE_URL}}">Source &amp; instructions</a> · Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+</body>
+</html>

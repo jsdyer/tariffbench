@@ -19,7 +19,7 @@ test('heating use must be recent, plausible and consumed once',()=>{
 test('catalogue ID matches must be distinct and unambiguous',()=>{
   const a={id:'1',capacityFt3:10,annualKwh:365},b={...a,id:'2',annualKwh:730};
   const lookup=(s,records=[a,b])=>fridgePair(new URLSearchParams(s),{records,capturedAt:'2026-12-01'});
-  assert.equal(fridgeLink(a,'mb'),'/applianceplate/?region=mb#compare=1');
+  assert.equal(fridgeLink(a,'mb'),'/tariffbench/applianceplate/?region=mb#compare=1');
   assert.equal(fridgeLink(a,'zz'),null);
   assert.deepEqual(lookup('first=1&second=2').loads.map(r=>r.kwh),[365,730]);
   for(const q of ['first=1','first=1&second=4','first=1&second=1','first=1&first=1&second=2'])assert.throws(()=>lookup(q),/missing/);

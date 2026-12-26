@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -96,7 +98,25 @@ The device runs for 24 hours each day. Its 0.060 kW × 24 × 30 adds 43.2 kWh, b
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
     if on_coolcode:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'ontario/'
+        for page in sorted((stage / 'applianceplate').rglob('index.html')):
+            url = origin + page.parent.relative_to(stage).as_posix() + '/'
+            ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
         ET.ElementTree(sitemap).write(stage / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+
+
+
+def build_applianceplate(stage):
+    """Build the nested application without copying tests or source into the site."""
+    source = ROOT / "merged" / "applianceplate"
+    subprocess.run([sys.executable, "scripts/build.py"], cwd=source, check=True)
+    target = stage / "applianceplate"
+    shutil.copytree(source / "dist", target, ignore=shutil.ignore_patterns(".nojekyll"))
+    for page in target.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        text = text.replace("https://coolcode.ca/applianceplate/", "https://coolcode.ca/tariffbench/applianceplate/")
+        text = text.replace("https://github.com/jsdyer/applianceplate", "https://github.com/jsdyer/tariffbench/tree/main/merged/applianceplate")
+        text = text.replace("/report/?tool=applianceplate", "/report/?tool=tariffbench")
+        page.write_text(text, encoding="utf-8")
 
 
 def build(root=ROOT):
@@ -135,6 +155,8 @@ def build(root=ROOT):
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
         write_ontario(stage, tool, on_coolcode, reporting)
+        if root == ROOT:
+            build_applianceplate(stage)
         write_prairie_examples(stage, tool, on_coolcode)
         (stage / ".nojekyll").touch()
         if output.exists():

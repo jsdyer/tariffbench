@@ -1,0 +1,27 @@
+{
+  "id": "applianceplate",
+  "title": "Appliance Plate",
+  "description": "Which fridge uses more electricity? Guess from the size, open the doors and compare Canadian energy ratings at your own price per kWh.",
+  "category": "money",
+  "tags": [
+    "Canada",
+    "ENERGY STAR",
+    "refrigerators",
+    "appliance model lookup",
+    "electricity cost",
+    "energy labels",
+    "fridge game",
+    "appliance comparison",
+    "mini fridge",
+    "kWh"
+  ],
+  "icon": "wallet",
+  "url": "/applianceplate/",
+  "source": "https://github.com/jsdyer/applianceplate",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "mixed",
+    "detail": "Appliance Plate reads Tariff Bench’s Canadian-market ENERGY STAR refrigeration catalogue and compares published ratings at a price you choose. A small dated sample is available if the catalogue cannot load. Includes 137 historical Canadian appliance rating ranges from ECCC’s 2016 edition (data-only permission)."
+  }
+}

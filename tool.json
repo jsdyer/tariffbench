@@ -1,7 +1,7 @@
 {
   "id": "tariffbench",
   "title": "Tariff Bench",
-  "description": "Compare Ontario electricity plans using Green Button data or an EV schedule. Check device costs in BC, Manitoba, Saskatchewan and Nova Scotia.",
+  "description": "Compare electricity plans and device costs, or see which fridge uses more power and add its rating to a household bill.",
   "category": "money",
   "tags": [
     "electricity",
@@ -17,7 +17,18 @@
     "tiered rates",
     "Green Button XML",
     "hydro bill",
-    "EV charging"
+    "EV charging",
+    "Appliance Plate",
+    "Canada",
+    "ENERGY STAR",
+    "refrigerators",
+    "appliance model lookup",
+    "electricity cost",
+    "energy labels",
+    "fridge game",
+    "appliance comparison",
+    "mini fridge",
+    "kWh"
   ],
   "icon": "wallet",
   "url": "/tariffbench/",
@@ -26,7 +37,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly.",
+    "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016.",
     "cadence": "Monthly appliance checks; tariffs reviewed manually"
   },
   "use_cases": [
@@ -41,6 +52,10 @@
     {
       "path": "ontario/",
       "title": "Ontario hydro plans with Green Button and EV charging"
+    },
+    {
+      "path": "applianceplate/",
+      "title": "Which fridge costs more? Compare Canadian appliance labels"
     }
   ]
 }

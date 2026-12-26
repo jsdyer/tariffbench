@@ -1,0 +1,49 @@
+{
+  "a": "2359704",
+  "b": "4005825",
+  "tolerance": 0.1,
+  "rate": 15,
+  "years": 10,
+  "extra": 100,
+  "games": [
+    [
+      "2399464",
+      "4518603",
+      "Mini vs full size"
+    ],
+    [
+      "2300482",
+      "2263388",
+      "Twin side-by-sides"
+    ],
+    [
+      "2210458",
+      "2212653",
+      "Two tiny fridges"
+    ],
+    [
+      "2380779",
+      "2380780",
+      "Same model code"
+    ],
+    [
+      "2359704",
+      "4005825",
+      "Matching volume"
+    ],
+    [
+      "4520326",
+      "2399464",
+      "Smallest kitchen"
+    ],
+    [
+      "2350867",
+      "2264447",
+      "Family size"
+    ]
+  ],
+  "clues": {
+    "2380779": "Without ice maker",
+    "2380780": "With ice maker"
+  }
+}

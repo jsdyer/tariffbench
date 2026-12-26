@@ -1,0 +1,79 @@
+{
+  "checked": "2026-12-22",
+  "sha256": "cbb6319bca857da544a4ca7ee4997b9156caba298994ee6d39c8e4855e23dddb",
+  "groups": 218,
+  "features": {
+    "2380780": {
+      "Height (in)": "65.9",
+      "Width (in)": "28",
+      "Ice Maker": "Yes",
+      "Built-in": "No",
+      "Counter Depth": "No",
+      "Defrost Type": "Automatic",
+      "Product Class": "3I - Refrigerator-freezer - automatic defrost with op-mounted freezer with automatic icemaker without through-the-door ice"
+    },
+    "2380779": {
+      "Height (in)": "65.9",
+      "Width (in)": "28",
+      "Ice Maker": "No",
+      "Built-in": "No",
+      "Counter Depth": "No",
+      "Defrost Type": "Automatic",
+      "Product Class": "3 - Refrigerator-freezers - automatic defrost with top-mounted freezer without an automatic ice maker"
+    },
+    "2399464": {
+      "Height (in)": "46.1",
+      "Width (in)": "18.7",
+      "Ice Maker": "No",
+      "Built-in": "No",
+      "Counter Depth": "No",
+      "Defrost Type": "Automatic",
+      "Product Class": "12 - Compact Refrigerator-Freezer - partial automatic defrost"
+    },
+    "2336699": {
+      "Height (in)": "33.9",
+      "Width (in)": "19.7",
+      "Ice Maker": "No",
+      "Built-in": "No",
+      "Counter Depth": "No",
+      "Defrost Type": "Manual",
+      "Product Class": "11A - Compact All-Refrigerator - manual defrost"
+    },
+    "4740555": {
+      "Height (in)": "70.5",
+      "Width (in)": "35.6",
+      "Ice Maker": "Yes",
+      "Built-in": "No",
+      "Counter Depth": "Yes",
+      "Defrost Type": "Automatic",
+      "Product Class": "5I - Refrigerator-freezers - automatic defrost with bottom-mounted freezer with an automatic icemaker without through-the-door ice service"
+    },
+    "4740557": {
+      "Height (in)": "70.5",
+      "Width (in)": "35.6",
+      "Ice Maker": "No",
+      "Built-in": "No",
+      "Counter Depth": "Yes",
+      "Defrost Type": "Automatic",
+      "Product Class": "5 - Refrigerator-freezers - automatic defrost with bottom-mounted freezer without an automatic ice maker"
+    },
+    "4570215": {
+      "Height (in)": "83.5",
+      "Width (in)": "42",
+      "Ice Maker": "Yes",
+      "Built-in": "Yes",
+      "Counter Depth": "No",
+      "Defrost Type": "Automatic",
+      "Product Class": "7-BI -Built-in refrigerator-freezers - automatic defrost with side-mounted freezer with through-the-door ice service"
+    },
+    "2399216": {
+      "Height (in)": "69.9",
+      "Width (in)": "35.6",
+      "Ice Maker": "Yes",
+      "Built-in": "No",
+      "Counter Depth": "No",
+      "Defrost Type": "Automatic",
+      "Product Class": "7 - Refrigerator-freezers - automatic defrost with side-mounted freezer with through-the-door ice service"
+    }
+  }
+}

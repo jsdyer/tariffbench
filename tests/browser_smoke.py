@@ -142,7 +142,7 @@ def main():
                 page.click('#return-comparison')
                 assert page.url.endswith(fragment)
                 assert page.locator('#side-by-side article').count()==4
-                assert page.get_attribute('#side-by-side a','href')==f'/applianceplate/?region=bc#a={a}&b={b}'
+                assert page.get_attribute('#side-by-side a','href')==f'/tariffbench/applianceplate/?region=bc#a={a}&b={b}'
                 page.fill('#days','')
                 assert page.locator('#side-by-side article').count()==0
                 page.goto(base+'?region=zz'+fragment)
@@ -156,6 +156,23 @@ def main():
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 page.set_viewport_size({'width':1280,'height':980})
                 check_ontario(page, base, screenshots)
+                page.set_viewport_size({'width':390,'height':844})
+                page.goto(base+'?region=sk')
+                page.locator('[data-fridge-game]').first.click()
+                page.wait_for_selector('#pick-a')
+                assert page.input_value('#area') == 'sk'
+                page.click('#pick-a')
+                page.fill('#game-rate', '22.14')
+                page.wait_for_selector('#winner-bill')
+                pair = page.url.split('#fridge=')[1].split('&')[0].split(',')
+                records = json.loads((ROOT/'dist/data/appliances.json').read_text())['records']
+                winner = min((r for r in records if r['id'] in pair), key=lambda r: r['annualKwh'])
+                assert page.get_attribute('#winner-bill','href') == '/tariffbench/?region=sk#appliance='+winner['id']
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.click('#winner-bill')
+                page.wait_for_function("model => document.querySelector('#devices [data-key=name]')?.value.includes(model)", arg=winner['model'])
+                assert page.input_value('#region') == 'sk'
+                assert page.locator('#devices .device').count() == 1
                 assert not errors, errors
                 browser.close()
             print('Browser checks passed: rates, tiers, invalid states, provider switch, custom devices, save/load, JSON/CSV and mobile layout')

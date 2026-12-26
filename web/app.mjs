@@ -36,6 +36,9 @@ function applyScenario(s) {
 function render() {
   displayComparison(rates,readScenario());
   const region = $('region').value;
+  for (const link of document.querySelectorAll('[data-fridge-game]')) {
+    link.href = './applianceplate/?region='+region+'#play';
+  }
   const monthly = region !== 'bc';
   $('months-field').hidden = !monthly;
   $('time-card').hidden = monthly;

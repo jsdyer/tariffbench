@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 254">
+ <defs>
+  <pattern id="backsplash" width="96" height="46" patternUnits="userSpaceOnUse">
+   <path d="M0 0h96v46H0z" fill="#c9e5de"/>
+   <path d="M0 0h96M0 23h96M0 0v23m48 0v23" fill="none" stroke="#f9faf0" stroke-width="3"/>
+  </pattern>
+ </defs>
+ <path fill="url(#backsplash)" d="M0 0h520v254H0z"/>
+ <g stroke="#3e676d" stroke-width="4">
+  <path fill="#e8fbfe" d="M178-9h164v140H178z"/>
+  <path fill="#85d8f8" d="M187-6h146v128H187z"/>
+ </g>
+ <circle cx="286" cy="32" r="22" fill="#fff296"/>
+ <path fill="white" d="M202 27q-2-12 12-13 9-23 24 0 14-3 13 13zM280 65q0-9 9-10 6-15 19-2 13-1 13 12z"/>
+ <path fill="#579c94" d="M189 95l24-12 44 7 34-15 40 19v26H189z"/>
+ <path fill="#32827b" d="M189 87q32 27 75 9 40-16 67-4v28H189z"/>
+ <path stroke="#f9fbf5" stroke-width="7" d="M260-1v125m-72-61h145"/>
+ <g stroke="#326062" stroke-width="3">
+  <path d="M173 124h174v10H173z" fill="#fcf4e2"/>
+  <path d="M0 176h520v66H0z" fill="#537b76"/>
+  <path d="M0 172h520v13H0z" fill="#eea976"/>
+  <path d="M0 196h232v49H0m288 0v-49h232" fill="#91b7a6"/>
+ </g>
+ <g transform="translate(260 148)">
+  <path stroke="#147258" stroke-width="4" d="M0 1l-7-35M0 1l14-22"/>
+  <path d="M-1-6q-23 5-26-16 18-2 26 16M4-11q0-31 26-26-1 17-26 26M-5-23q-15-3-12-21 14 0 12 21" fill="#268363"/>
+  <path fill="#d96445" d="M-17-3h34l-6 26h-22z"/>
+  <path fill="#ff9972" d="M-20-5h40v8h-40z"/>
+ </g>
+ <path fill="#ffc883" d="M0 237h520v17H0z"/>
+ <path stroke="#85532c" stroke-width="3" d="M0 237h520"/>
+</svg>

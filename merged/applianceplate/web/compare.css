@@ -1,0 +1,54 @@
+header, .guide, footer {max-width:57rem}
+header > a {display:flex;align-items:center;gap:.45rem;text-decoration:none}
+.guide {font-variant-numeric:tabular-nums}
+.guide h1 {font-size:clamp(2.05rem,5vw,3.9rem);text-wrap:balance;max-width:28ch}
+.guide .intro {max-width:65ch}
+.guide section {margin-top:1.7rem}
+.label {border-top:5px solid var(--gold);padding-top:.25rem}
+.label + .label {border-color:var(--mint)}
+.label .tag {margin-bottom:.15rem;color:var(--gold)}
+.label + .label .tag {color:var(--mint)}
+.label strong {font-size:clamp(1.25rem,2.5vw,1.6rem)}
+.label .rating {font-size:2.25rem;line-height:1.1;font-weight:720;margin:.55rem 0}
+.label .rating small {font-weight:450;font-size:1rem}
+.label a:focus-visible {outline-color:var(--gold)}
+.open-pair {background:var(--accent);color:white;padding:.78rem 1rem;display:inline-block;border-radius:.32rem;text-decoration:none}
+.open-pair:hover {text-decoration:underline}
+#cost,#specs,#sources {scroll-margin-top:1rem}
+.guide table {border-collapse:collapse;width:100%;table-layout:fixed}
+.guide th,.guide td {font-size:.94rem;padding:.55rem .38rem;border-bottom:1px solid var(--line);text-align:right}
+.guide th:first-child {text-align:left}
+.guide thead {background:#e1edea}
+#specs th:first-child {width:39%}
+#cost table {margin-bottom:1rem}
+#cost th:last-child {width:29%}
+.fit {align-self:start;background:#e4f2ec;border-left:4px solid var(--accent);padding:1rem 1.2rem}
+.fit p:last-child {margin-bottom:0}
+.distribution .axis {display:flex;justify-content:space-between;font-weight:680;font-size:.87rem}
+.distribution ul {padding:0;list-style:none;margin:.5rem 0 1rem}
+.distribution li {display:grid;grid-template-columns:6.6rem 1fr 2rem;align-items:center;gap:.38rem;padding:.2rem 0}
+.distribution li span:first-child {font-size:.92rem}
+.distribution li span:nth-child(2) {background:#e6ecee}
+.distribution li span:last-child {text-align:right}
+.distribution i {height:.7rem;display:block;background:var(--accent)}
+.distribution b {color:var(--ink)}
+.distribution b:not(:empty) {background:var(--gold);padding:.06rem .2rem;border-radius:.2rem}
+.guide section:last-child ul {padding-left:1.2rem}
+.guide section:last-child li {margin:.7rem 0}
+@media (max-width:48rem) {
+  .guide .pair {grid-template-columns:1fr;gap:.25rem}
+  .label + .label {margin-top:.7rem}
+}
+@media (max-width:34rem) {
+  .guide th,.guide td {font-size:clamp(.71rem,3.55vw,.9rem);padding:.56rem .1rem}
+  .guide .intro {font-size:1rem}
+  .guide .panel {padding:.9rem}
+  .label a,.guide .note {font-size:.86rem}
+  .fit {padding:.85rem}
+  #cost th:first-child {width:22%}
+}
+@media print {
+  .guide section,.guide .pair {break-inside:avoid}
+  .guide .dark,.guide .label a,.guide .label .tag {color:#102f40;background:white}
+  .open-pair,.guide section:last-child {display:none}
+}

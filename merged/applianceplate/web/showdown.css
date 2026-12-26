@@ -1,0 +1,98 @@
+main{padding-top:.8rem}
+main h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:.25rem}
+.intro{font-size:1rem;max-width:71ch;margin:.15rem 0 .3rem}
+#appliance-nav,.more-game,.pair-actions,.round-picker,.fridge-foot,#price-game{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#appliance-nav{margin:.6rem 0;font-size:.92rem;gap:.9rem}
+#appliance-nav button,.more-game button{font-size:inherit;color:#035f55;padding:0;background:none;min-height:39px;text-decoration:underline;text-underline-offset:4px}
+#showdown{--navy:#132f40;--deep:#123e49;--soft:#fff7db;--a:#38c6b6;--b:#ff9062;display:grid;grid-template-columns:1.08fr 1fr;overflow:hidden;background:var(--soft);border:2px solid var(--navy);border-radius:20px;box-shadow:0 5px var(--navy);color:var(--navy);margin-bottom:1.45rem;font-variant-numeric:tabular-nums}
+#showdown *{min-width:0}
+#showdown .pantry{text-align:center;display:flex;flex-direction:column;justify-content:space-between;background:var(--deep)}
+#duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 16px;background:linear-gradient(0deg,var(--deep) calc(100% - var(--fridgeH) - 21px),transparent 0),url(./kitchen.svg) center top / auto calc(var(--fridgeH) + 21px) repeat-x;--fridgeH:clamp(180px,19vw,236px);color:white;flex:1}
+#duel .machine{display:flex;flex-direction:column}
+#duel button{display:flex;flex-direction:column;align-items:center;width:100%;color:white;background:none;padding:0;min-height:0;text-align:center}
+#duel button[aria-disabled=true]{cursor:default}
+#duel button:hover{filter:none}
+#duel button:focus-visible{outline:4px solid #ffcc42;outline-offset:-3px}
+#duel svg{display:block;width:100%;color:var(--a);filter:drop-shadow(4px 4px 0 #10223336)}
+#duel .machine:nth-child(2) svg{color:var(--b)}
+#duel .cupboard{display:flex;align-items:end;justify-content:center;height:var(--fridgeH);width:100%;margin:11px 0 19px}
+#duel .brand,#duel .volume{max-width:100%;line-height:1.25;overflow-wrap:anywhere}
+#duel .brand{font-size:clamp(16px,1.42vw,21px);color:#92f8de;font-weight:800}
+#duel .machine:nth-child(2) .brand{color:#ffb892}
+#duel .volume{font-size:15px;font-weight:550;margin:3px 0 7px}
+#duel .rating{font-size:clamp(1.16rem,2.1vw,1.55rem);line-height:1.12;margin-top:auto}
+#duel .higher strong::after{content:' ↑';color:#ffd66c}
+#duel .gauge{display:block;background:#44636d;height:9px;border-radius:10px;width:100%;margin:.5rem auto .25rem;overflow:hidden}
+#duel .gauge i{display:block;background:var(--a);height:100%;border-radius:10px}
+#duel .machine:nth-child(2) .gauge i{background:var(--b)}
+#duel a{color:white;font-size:14px;padding-block:5px;align-self:center;overflow-wrap:anywhere}
+#showdown small{display:block;color:#c7e6df;padding:4px 5px 13px;font-size:13px}
+#duel .swing{transform-origin:left;transform-box:fill-box}
+.unsealed .swing{transform:scaleX(.065);opacity:0}
+#showdown .board{display:flex;flex-direction:column;justify-content:center;padding:clamp(17px,2vw,31px);align-items:stretch}
+.round-picker{flex-wrap:nowrap;font-size:.92rem;gap:10px}
+#rounds{margin:0;flex:1;min-height:43px;font-weight:620;border-radius:8px;font-size:16px}
+#challenge{font-size:clamp(1.6rem,2.8vw,2.32rem);font-weight:820;line-height:1.05;letter-spacing:-.042em;text-wrap:balance;margin:1.15rem 0 .45rem}
+#showdown p{margin:.44rem 0;line-height:1.4}
+#showdown .answers{display:grid;grid-template-columns:1fr .72fr 1fr;gap:9px;margin:18px 0 10px}
+.answers button{color:var(--navy);border:2px solid var(--navy);box-shadow:0 3px var(--navy);font-size:1.25rem;font-weight:850;background:white;min-height:55px}
+#pick-a{background:var(--a)}
+#pick-b{background:var(--b)}
+#showdown button{border-radius:9px}
+#price-game{gap:9px;font-size:.94rem;margin:.72rem 0 .15rem}
+#game-rate{margin:0;min-height:41px;background:white;width:5.1rem;padding:6px}
+#annual-gap{color:#00644e}
+#showdown #rate-note{font-size:14px;margin:.3rem 0 .77rem}
+#stale{color:#7d1910;font-weight:640}
+#another{background:var(--navy)}
+.pair-actions button{flex:auto;padding-inline:.6rem;font-size:.95rem}
+.more-game{margin-top:.55rem;gap:.1rem 1rem;font-size:.9rem}
+#copied:empty{display:none}
+.fridge-foot{grid-column:1/-1;gap:2px .8rem;border-top:1.5px solid #164047;padding:.65rem .96rem;color:#163e43;background:#e9f5df;font-size:14px}
+#calculator-title{font:700 1.8rem/1.2 Georgia,serif;margin-top:1rem}
+#edition{font-size:.92rem}
+@media(prefers-reduced-motion:no-preference){
+  #duel .swing{transition:transform .4s ease-in-out,opacity .33s}
+  #duel button:not([aria-disabled=true]):hover .swing{transform:scaleX(.87)}
+  #duel .gauge i{transition:width .55s ease-out}
+}
+@media(max-width:815px){
+  #showdown{grid-template-columns:1fr}
+  #showdown .pantry{grid-row:2}
+  #showdown .board{display:contents}
+  #showdown .round-picker{grid-row:1;padding:10px 13px;background:#eef6e7}
+  #duel{--fridgeH:clamp(118px,29vw,174px);gap:11px;padding-inline:12px}
+  #duel .cupboard{margin:9px 0 15px}
+  #duel .volume,#duel a{font-size:13px}
+  #duel .gauge{margin:5px 0 1px;height:7px}
+  #duel .rating{font-size:19px}
+  #duel .volume{margin:2px 0 4px}
+  #showdown small{padding:0 4px 7px;font-size:12px}
+  #showdown #challenge{font-size:1.43rem;margin:13px 14px 0}
+  #showdown #stale{margin:5px 14px}
+  #payoff,#pick-higher,.more-game,#showdown #copied{margin-inline:14px;font-size:.93rem}
+  #showdown .answers{margin:9px 0 5px}
+  #showdown .answers button{min-height:44px;font-size:1.15rem}
+  .more-game{margin-block:5px;gap:0 .95rem;font-size:.83rem}
+  .fridge-foot{font-size:13px}
+  #price-game{font-size:15px}
+  #appliance-nav{font-size:15px;gap:12px;margin:.3rem 0}
+  main{padding-top:.5rem}
+  main h1{font-size:1.85rem}
+  .intro{font-size:15px;line-height:1.36}
+  #pick-higher p{display:none}
+  #game-rate{width:4rem}
+}
+@media(max-width:409px){
+  main{width:calc(100% - 1.2rem)}
+  #showdown .round-picker{font-size:14px}
+  #rounds{font-size:15px;min-height:38px}
+  #showdown #challenge{font-size:1.2rem}
+  #appliance-nav{font-size:14px;gap:.5rem}
+  .more-game{gap:.55rem}
+  .more-game button{font-size:14px}
+  .pair-actions button{font-size:14px}
+  #showdown #contrast{font-size:15px}
+}
+@media(forced-colors:active){#duel .gauge i{background:Highlight}#duel .gauge{border:1px solid CanvasText}}
+@media print{#showdown{break-inside:avoid}.more-game,.pair-actions,#appliance-nav{display:none}}

@@ -1,0 +1,1179 @@
+{
+  "edition": 2016,
+  "source": "Environment and Climate Change Canada, 2016 household appliance labelling scales; numerical data supplied 2026-12-22",
+  "permission": "Data use only; original document, name and logo excluded.",
+  "unit": "kWh/year",
+  "rows": [
+    {
+      "category": "Refrigerators",
+      "type": "Type 1 · Manual defrost",
+      "size": "6.5–8.4 ft³",
+      "lower": 252,
+      "upper": 252,
+      "page": 1
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 1 · Manual defrost",
+      "size": "8.5–10.4 ft³",
+      "lower": 250,
+      "upper": 363,
+      "page": 1
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 1 · Manual defrost",
+      "size": "10.5–12.4 ft³",
+      "lower": 338,
+      "upper": 338,
+      "page": 1,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 2 · Partial automatic defrost",
+      "size": "2.5–4.4 ft³",
+      "lower": 290,
+      "upper": 294,
+      "page": 2,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 2 · Partial automatic defrost",
+      "size": "4.5–6.4 ft³",
+      "lower": 235,
+      "upper": 294,
+      "page": 2,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 2 · Partial automatic defrost",
+      "size": "6.5–8.4 ft³",
+      "lower": 251,
+      "upper": 322,
+      "page": 2
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 2 · Partial automatic defrost",
+      "size": "8.5–10.4 ft³",
+      "lower": 312,
+      "upper": 326,
+      "page": 2,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 2 · Partial automatic defrost",
+      "size": "10.5–12.4 ft³",
+      "lower": 350,
+      "upper": 350,
+      "page": 2,
+      "unchangedSince": 2014
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "Less than 2.5 ft³",
+      "lower": 276,
+      "upper": 276,
+      "page": 3
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "2.5–4.4 ft³",
+      "lower": 179,
+      "upper": 179,
+      "page": 3
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "4.5–6.4 ft³",
+      "lower": 259,
+      "upper": 259,
+      "page": 3,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "6.5–8.4 ft³",
+      "lower": 356,
+      "upper": 360,
+      "page": 3,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "8.5–10.4 ft³",
+      "lower": 291,
+      "upper": 391,
+      "page": 3
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "10.5–12.4 ft³",
+      "lower": 249,
+      "upper": 409,
+      "page": 3,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "12.5–14.4 ft³",
+      "lower": 281,
+      "upper": 438,
+      "page": 3
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "14.5–16.4 ft³",
+      "lower": 299,
+      "upper": 455,
+      "page": 3,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "16.5–18.4 ft³",
+      "lower": 294,
+      "upper": 480,
+      "page": 4,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "18.5–20.4 ft³",
+      "lower": 318,
+      "upper": 505,
+      "page": 4,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "20.5–22.4 ft³",
+      "lower": 323,
+      "upper": 527,
+      "page": 4,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "22.5–24.4 ft³",
+      "lower": 502,
+      "upper": 503,
+      "page": 4
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 3 · Top freezer, automatic defrost, no through-door ice; all-refrigerator automatic defrost",
+      "size": "24.5–26.4 ft³",
+      "lower": 560,
+      "upper": 560,
+      "page": 4,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 4 · Side freezer, automatic defrost, no through-door ice",
+      "size": "18.5–20.4 ft³",
+      "lower": 392,
+      "upper": 392,
+      "page": 5
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 4 · Side freezer, automatic defrost, no through-door ice",
+      "size": "20.5–22.4 ft³",
+      "lower": 403,
+      "upper": 636,
+      "page": 5,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 4 · Side freezer, automatic defrost, no through-door ice",
+      "size": "22.5–24.4 ft³",
+      "lower": 562,
+      "upper": 654,
+      "page": 5
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 4 · Side freezer, automatic defrost, no through-door ice",
+      "size": "24.5–26.4 ft³",
+      "lower": 582,
+      "upper": 604,
+      "page": 5
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 4 · Side freezer, automatic defrost, no through-door ice",
+      "size": "26.5–28.4 ft³",
+      "lower": 678,
+      "upper": 678,
+      "page": 5,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 4 · Side freezer, automatic defrost, no through-door ice",
+      "size": "28.5–30.4 ft³",
+      "lower": 623,
+      "upper": 696,
+      "page": 5,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "6.5–8.4 ft³",
+      "lower": 322,
+      "upper": 387,
+      "page": 6
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "8.5–10.4 ft³",
+      "lower": 213,
+      "upper": 423,
+      "page": 6
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "10.5–12.4 ft³",
+      "lower": 302,
+      "upper": 418,
+      "page": 6
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "12.5–14.4 ft³",
+      "lower": 349,
+      "upper": 428,
+      "page": 6
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "14.5–16.4 ft³",
+      "lower": 364,
+      "upper": 546,
+      "page": 6
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "16.5–18.4 ft³",
+      "lower": 376,
+      "upper": 551,
+      "page": 6
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "18.5–20.4 ft³",
+      "lower": 379,
+      "upper": 569,
+      "page": 6,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "20.5–22.4 ft³",
+      "lower": 403,
+      "upper": 575,
+      "page": 6,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "22.5–24.4 ft³",
+      "lower": 428,
+      "upper": 589,
+      "page": 7,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "24.5–26.4 ft³",
+      "lower": 385,
+      "upper": 585,
+      "page": 7,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "26.5–28.4 ft³",
+      "lower": 418,
+      "upper": 562,
+      "page": 7
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "28.5–30.4 ft³",
+      "lower": 481,
+      "upper": 481,
+      "page": 7,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "30.5–32.4 ft³",
+      "lower": 499,
+      "upper": 499,
+      "page": 7,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5 · Bottom freezer, automatic defrost, no through-door ice",
+      "size": "32.5–34.4 ft³",
+      "lower": 536,
+      "upper": 536,
+      "page": 7
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5A · Bottom freezer, automatic defrost, through-door ice",
+      "size": "18.5–20.4 ft³",
+      "lower": 470,
+      "upper": 653,
+      "page": 8,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5A · Bottom freezer, automatic defrost, through-door ice",
+      "size": "20.5–22.4 ft³",
+      "lower": 489,
+      "upper": 662,
+      "page": 8,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5A · Bottom freezer, automatic defrost, through-door ice",
+      "size": "22.5–24.4 ft³",
+      "lower": 474,
+      "upper": 683,
+      "page": 8,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5A · Bottom freezer, automatic defrost, through-door ice",
+      "size": "24.5–26.4 ft³",
+      "lower": 475,
+      "upper": 687,
+      "page": 8,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5A · Bottom freezer, automatic defrost, through-door ice",
+      "size": "26.5–28.4 ft³",
+      "lower": 481,
+      "upper": 602,
+      "page": 8
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5A · Bottom freezer, automatic defrost, through-door ice",
+      "size": "28.5–30.4 ft³",
+      "lower": 430,
+      "upper": 592,
+      "page": 8,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5A · Bottom freezer, automatic defrost, through-door ice",
+      "size": "30.5–32.4 ft³",
+      "lower": 539,
+      "upper": 585,
+      "page": 8,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 5A · Bottom freezer, automatic defrost, through-door ice",
+      "size": "32.5–34.4 ft³",
+      "lower": 652,
+      "upper": 652,
+      "page": 8
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 6 · Top freezer, automatic defrost, through-door ice",
+      "size": "14.5–16.4 ft³",
+      "lower": 422,
+      "upper": 422,
+      "page": 9,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 7 · Side freezer, automatic defrost, through-door ice",
+      "size": "18.5–20.4 ft³",
+      "lower": 493,
+      "upper": 650,
+      "page": 10,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 7 · Side freezer, automatic defrost, through-door ice",
+      "size": "20.5–22.4 ft³",
+      "lower": 456,
+      "upper": 649,
+      "page": 10,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 7 · Side freezer, automatic defrost, through-door ice",
+      "size": "22.5–24.4 ft³",
+      "lower": 516,
+      "upper": 703,
+      "page": 10
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 7 · Side freezer, automatic defrost, through-door ice",
+      "size": "24.5–26.4 ft³",
+      "lower": 488,
+      "upper": 728,
+      "page": 10,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 7 · Side freezer, automatic defrost, through-door ice",
+      "size": "26.5–28.4 ft³",
+      "lower": 552,
+      "upper": 760,
+      "page": 10,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 7 · Side freezer, automatic defrost, through-door ice",
+      "size": "28.5–30.4 ft³",
+      "lower": 529,
+      "upper": 705,
+      "page": 10,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 7 · Side freezer, automatic defrost, through-door ice",
+      "size": "30.5–32.4 ft³",
+      "lower": 678,
+      "upper": 790,
+      "page": 10,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 11 · Compact manual defrost",
+      "size": "Less than 2.5 ft³",
+      "lower": 200,
+      "upper": 315,
+      "page": 11
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 11 · Compact manual defrost",
+      "size": "2.5–4.4 ft³",
+      "lower": 195,
+      "upper": 345,
+      "page": 11,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 11 · Compact manual defrost",
+      "size": "4.5–6.4 ft³",
+      "lower": 185,
+      "upper": 342,
+      "page": 11
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 11 · Compact manual defrost",
+      "size": "6.5–8.4 ft³",
+      "lower": 284,
+      "upper": 300,
+      "page": 11,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 12 · Compact partial automatic defrost",
+      "size": "2.5–4.4 ft³",
+      "lower": 210,
+      "upper": 423,
+      "page": 11
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 12 · Compact partial automatic defrost",
+      "size": "4.5–6.4 ft³",
+      "lower": 368,
+      "upper": 368,
+      "page": 11
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 12 · Compact partial automatic defrost",
+      "size": "6.5–8.4 ft³",
+      "lower": 343,
+      "upper": 344,
+      "page": 11
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 13 · Compact automatic defrost, top freezer or all-refrigerator",
+      "size": "Less than 2.5 ft³",
+      "lower": 193,
+      "upper": 302,
+      "page": 12,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 13 · Compact automatic defrost, top freezer or all-refrigerator",
+      "size": "2.5–4.4 ft³",
+      "lower": 154,
+      "upper": 333,
+      "page": 12,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 13 · Compact automatic defrost, top freezer or all-refrigerator",
+      "size": "4.5–6.4 ft³",
+      "lower": 189,
+      "upper": 430,
+      "page": 12,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 13 · Compact automatic defrost, top freezer or all-refrigerator",
+      "size": "6.5–8.4 ft³",
+      "lower": 230,
+      "upper": 332,
+      "page": 12,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 14 · Compact automatic defrost, side freezer",
+      "size": "2.5–4.4 ft³",
+      "lower": 431,
+      "upper": 530,
+      "page": 13,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 14 · Compact automatic defrost, side freezer",
+      "size": "4.5–6.4 ft³",
+      "lower": 367,
+      "upper": 496,
+      "page": 13
+    },
+    {
+      "category": "Refrigerators",
+      "type": "Type 15 · Compact automatic defrost, bottom freezer",
+      "size": "4.5–6.4 ft³",
+      "lower": 317,
+      "upper": 450,
+      "page": 13
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 19 · Manual defrost",
+      "size": "Less than 2.5 ft³",
+      "lower": 259,
+      "upper": 259,
+      "page": 14,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 19 · Manual defrost",
+      "size": "2.5–4.4 ft³",
+      "lower": 307,
+      "upper": 322,
+      "page": 14,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "Less than 2.5 ft³",
+      "lower": 247,
+      "upper": 362,
+      "page": 14,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "2.5–4.4 ft³",
+      "lower": 92,
+      "upper": 410,
+      "page": 14
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "4.5–6.4 ft³",
+      "lower": 114,
+      "upper": 440,
+      "page": 14,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "6.5–8.4 ft³",
+      "lower": 250,
+      "upper": 486,
+      "page": 14,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "8.5–10.4 ft³",
+      "lower": 310,
+      "upper": 516,
+      "page": 14
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "10.5–12.4 ft³",
+      "lower": 468,
+      "upper": 530,
+      "page": 14,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "12.5–14.4 ft³",
+      "lower": 347,
+      "upper": 561,
+      "page": 15
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "14.5–16.4 ft³",
+      "lower": 400,
+      "upper": 627,
+      "page": 15,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Wine chillers",
+      "type": "Type 20 · Automatic defrost",
+      "size": "16.5–18.4 ft³",
+      "lower": 383,
+      "upper": 383,
+      "page": 15,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "Less than 5.5 ft³",
+      "lower": 300,
+      "upper": 321,
+      "page": 16
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "5.5–7.4 ft³",
+      "lower": 330,
+      "upper": 335,
+      "page": 16
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "7.5–9.4 ft³",
+      "lower": 247,
+      "upper": 328,
+      "page": 16,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "9.5–11.4 ft³",
+      "lower": 261,
+      "upper": 348,
+      "page": 16
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "11.5–13.4 ft³",
+      "lower": 318,
+      "upper": 318,
+      "page": 16
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "13.5–15.4 ft³",
+      "lower": 334,
+      "upper": 334,
+      "page": 16
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "15.5–17.4 ft³",
+      "lower": 356,
+      "upper": 409,
+      "page": 16
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "17.5–19.4 ft³",
+      "lower": 430,
+      "upper": 430,
+      "page": 16,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 8 · Upright manual defrost",
+      "size": "19.5–21.4 ft³",
+      "lower": 397,
+      "upper": 397,
+      "page": 16
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 9 · Upright automatic defrost",
+      "size": "7.5–9.4 ft³",
+      "lower": 356,
+      "upper": 490,
+      "page": 17,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 9 · Upright automatic defrost",
+      "size": "9.5–11.4 ft³",
+      "lower": 410,
+      "upper": 465,
+      "page": 17
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 9 · Upright automatic defrost",
+      "size": "11.5–13.4 ft³",
+      "lower": 388,
+      "upper": 558,
+      "page": 17
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 9 · Upright automatic defrost",
+      "size": "13.5–15.4 ft³",
+      "lower": 391,
+      "upper": 657,
+      "page": 17,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 9 · Upright automatic defrost",
+      "size": "15.5–17.4 ft³",
+      "lower": 431,
+      "upper": 682,
+      "page": 17,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 9 · Upright automatic defrost",
+      "size": "17.5–19.4 ft³",
+      "lower": 447,
+      "upper": 651,
+      "page": 17,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 9 · Upright automatic defrost",
+      "size": "19.5–21.4 ft³",
+      "lower": 473,
+      "upper": 700,
+      "page": 17
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 9 · Upright automatic defrost",
+      "size": "21.5–23.4 ft³",
+      "lower": 615,
+      "upper": 817,
+      "page": 17
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "7.5–9.4 ft³",
+      "lower": 189,
+      "upper": 262,
+      "page": 18
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "9.5–11.4 ft³",
+      "lower": 206,
+      "upper": 249,
+      "page": 18
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "11.5–13.4 ft³",
+      "lower": 326,
+      "upper": 326,
+      "page": 18,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "13.5–15.4 ft³",
+      "lower": 292,
+      "upper": 357,
+      "page": 18
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "15.5–17.4 ft³",
+      "lower": 275,
+      "upper": 306,
+      "page": 18,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "17.5–19.4 ft³",
+      "lower": 331,
+      "upper": 331,
+      "page": 18,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "19.5–21.4 ft³",
+      "lower": 434,
+      "upper": 434,
+      "page": 18,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "21.5–23.4 ft³",
+      "lower": 383,
+      "upper": 386,
+      "page": 18
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 10 · Chest and other freezers",
+      "size": "23.5–25.4 ft³",
+      "lower": 508,
+      "upper": 508,
+      "page": 18,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 16 · Compact upright manual defrost",
+      "size": "Less than 5.5 ft³",
+      "lower": 234,
+      "upper": 302,
+      "page": 19,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 16 · Compact upright manual defrost",
+      "size": "5.5–7.4 ft³",
+      "lower": 314,
+      "upper": 314,
+      "page": 19
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 17 · Compact upright automatic defrost",
+      "size": "Less than 5.5 ft³",
+      "lower": 300,
+      "upper": 394,
+      "page": 19
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 18 · Compact chest and other freezers",
+      "size": "Less than 5.5 ft³",
+      "lower": 152,
+      "upper": 247,
+      "page": 19
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 18 · Compact chest and other freezers",
+      "size": "5.5–7.4 ft³",
+      "lower": 222,
+      "upper": 278,
+      "page": 19,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Freezers",
+      "type": "Type 18 · Compact chest and other freezers",
+      "size": "7.5–9.4 ft³",
+      "lower": 219,
+      "upper": 219,
+      "page": 19,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Ranges",
+      "type": "Self-cleaning",
+      "size": "24 in",
+      "lower": 260,
+      "upper": 484,
+      "page": 20,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Ranges",
+      "type": "Self-cleaning",
+      "size": "30 in",
+      "lower": 299,
+      "upper": 718,
+      "page": 20
+    },
+    {
+      "category": "Ranges",
+      "type": "Self-cleaning",
+      "size": "36 in and larger",
+      "lower": 360,
+      "upper": 708,
+      "page": 20
+    },
+    {
+      "category": "Ranges",
+      "type": "Self-cleaning",
+      "size": "48 in",
+      "lower": 318,
+      "upper": 581,
+      "page": 20,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Ranges",
+      "type": "Non-self-cleaning",
+      "size": "24 in",
+      "lower": 430,
+      "upper": 441,
+      "page": 20,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Ranges",
+      "type": "Non-self-cleaning",
+      "size": "30 in",
+      "lower": 501,
+      "upper": 632,
+      "page": 20
+    },
+    {
+      "category": "Ranges",
+      "type": "Non-self-cleaning",
+      "size": "36 in",
+      "lower": 305,
+      "upper": 550,
+      "page": 20,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Ranges",
+      "type": "Non-self-cleaning",
+      "size": "47 in",
+      "lower": 245,
+      "upper": 245,
+      "page": 20,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Single ovens",
+      "type": "Self-cleaning",
+      "size": "All sizes",
+      "lower": 209,
+      "upper": 454,
+      "page": 21
+    },
+    {
+      "category": "Single ovens",
+      "type": "Non-self-cleaning",
+      "size": "All sizes",
+      "lower": 128,
+      "upper": 330,
+      "page": 21,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Double ovens",
+      "type": "Both self-cleaning",
+      "size": "All sizes",
+      "lower": 259,
+      "upper": 409,
+      "page": 22
+    },
+    {
+      "category": "Double ovens",
+      "type": "One self-cleaning, one non-self-cleaning",
+      "size": "All sizes",
+      "lower": 316,
+      "upper": 316,
+      "page": 22
+    },
+    {
+      "category": "Cooktops",
+      "type": "All models",
+      "size": "All sizes",
+      "lower": 216,
+      "upper": 258,
+      "page": 23,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Dishwashers",
+      "type": "Built-in",
+      "size": "Compact",
+      "lower": 136,
+      "upper": 136,
+      "page": 24,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Dishwashers",
+      "type": "Built-in",
+      "size": "Standard",
+      "lower": 199,
+      "upper": 325,
+      "page": 24
+    },
+    {
+      "category": "Dishwashers",
+      "type": "Portable",
+      "size": "Compact",
+      "lower": 220,
+      "upper": 220,
+      "page": 24,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Dishwashers",
+      "type": "Portable",
+      "size": "Standard",
+      "lower": 285,
+      "upper": 295,
+      "page": 24,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Clothes washers",
+      "type": "All models",
+      "size": "Compact",
+      "lower": 67,
+      "upper": 621,
+      "page": 25
+    },
+    {
+      "category": "Clothes washers",
+      "type": "All models",
+      "size": "Standard",
+      "lower": 33,
+      "upper": 1092,
+      "page": 25
+    },
+    {
+      "category": "Clothes dryers",
+      "type": "All models",
+      "size": "Compact",
+      "lower": 208,
+      "upper": 439,
+      "page": 26
+    },
+    {
+      "category": "Clothes dryers",
+      "type": "All models",
+      "size": "Standard",
+      "lower": 748,
+      "upper": 1066,
+      "page": 26,
+      "unchangedSince": 2015
+    },
+    {
+      "category": "Integrated washer-dryers",
+      "type": "All models",
+      "size": "Compact",
+      "lower": 621,
+      "upper": 621,
+      "page": 27
+    },
+    {
+      "category": "Integrated washer-dryers",
+      "type": "All models",
+      "size": "Standard",
+      "lower": 355,
+      "upper": 1209,
+      "page": 27
+    }
+  ]
+}

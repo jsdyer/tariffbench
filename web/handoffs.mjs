@@ -23,7 +23,7 @@ export function takeHeating(storage, now=Date.now()) {
 export function fridgeLink(row,region) {
   return row && record.test(row.id) && Number(row.capacityFt3)>0 && Number.isFinite(row.annualKwh)
     && row.annualKwh>0 && row.annualKwh<10000 && providers.includes(region)
-    ? '/applianceplate/?region='+region+'#compare='+row.id : null;
+    ? '/tariffbench/applianceplate/?region='+region+'#compare='+row.id : null;
 }
 
 export function fridgePair(params,catalogue) {

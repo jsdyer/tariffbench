@@ -7,8 +7,16 @@
 Estimate how much your NAS, desktop, heater or other device adds to the household electricity bill. Compare BC Hydro tiered and flat residential service, with optional time-of-day overlays, or calculate Manitoba Hydro, SaskPower and Nova Scotia Power standard residential service. No account, API key, file upload or installation is required.
 
 <!-- coolcode:guide -->
+Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance.
+
 In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks.
 <!-- /coolcode:guide -->
+
+## Appliance Plate
+
+[Open Appliance Plate](https://coolcode.ca/tariffbench/applianceplate/). Its source, backup data, documentation and tests live in [merged/applianceplate](merged/applianceplate/). The main build runs that project’s build and publishes its output under `/tariffbench/applianceplate/`, keeping the `applianceplate` metrics ID. Its original source was [jsdyer/applianceplate at 06d322490e](https://github.com/jsdyer/applianceplate/tree/06d322490e8e4b695552d79573d4c521e72ec173).
+
+Run `node --test tests/*.test.mjs` and `python3 -m unittest discover -s tests` in both directories. After the main build, run `python3 tests/browser_smoke.py` in each. The parent test checks the handoff and the nested test covers the backup data.
 
 ## Ontario hourly comparison
 
