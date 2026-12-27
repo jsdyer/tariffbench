@@ -22,6 +22,7 @@ class Ontario(unittest.TestCase):
             self.assertIn('href="./ontario/"', (out/'index.html').read_text())
             locations = [node.text for node in ET.parse(out/'sitemap.xml').iterfind('.//{*}loc')]
             self.assertIn(url, locations)
+            self.assertEqual(locations.count('https://coolcode.ca/tariffbench/away-watts/'), 1)
             self.assertIn(f'rel="canonical" href="{url}"', page)
             self.assertIn('/assets/tool-metrics.js', page)
             self.assertIn('37.7¢', page)

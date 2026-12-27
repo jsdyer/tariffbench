@@ -98,6 +98,7 @@ The device runs for 24 hours each day. Its 0.060 kW × 24 × 30 adds 43.2 kWh, b
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
     if on_coolcode:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'ontario/'
+        ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'away-watts/'
         for page in sorted((stage / 'applianceplate').rglob('index.html')):
             url = origin + page.parent.relative_to(stage).as_posix() + '/'
             ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
