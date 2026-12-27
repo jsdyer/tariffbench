@@ -209,7 +209,10 @@ async function main() {
   const region = new URLSearchParams(location.search).get('region');
   if (Array.from($('region').options).some(option => option.value === region)) $('region').value = region;
   const fragment=new URLSearchParams(location.hash.slice(1));
-  if(location.hash==='#heating'){
+  if(/^#away=\d{1,7}&hours=(1|6)$/.test(location.hash) && Number(fragment.get('away'))<=1000000){
+    addDevice({name:'Away Watts trial',watts:Number(fragment.get('away')),hours:Number(fragment.get('hours')),quantity:1});
+    status('Away Watts trial loaded. Choose your provider and bill period.');
+  }else if(location.hash==='#heating'){
     try{
       const heating=takeHeating(sessionStorage);
       $('region').value=heating.region;

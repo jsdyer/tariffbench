@@ -7,10 +7,20 @@
 Estimate how much your NAS, desktop, heater or other device adds to the household electricity bill. Compare BC Hydro tiered and flat residential service, with optional time-of-day overlays, or calculate Manitoba Hydro, SaskPower and Nova Scotia Power standard residential service. No account, API key, file upload or installation is required.
 
 <!-- coolcode:guide -->
+Open Away Watts. The simulated meter steps up 300 W at 02:00 on all ten away mornings. Try a 350 W threshold, then model the original jump as a one-hour device in Tariff Bench.
+
 Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance.
 
 In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks.
 <!-- /coolcode:guide -->
+
+## [Away Watts](https://coolcode.ca/tariffbench/away-watts/)
+
+Use the Ontario single-meter XML or CSV format. Files stay in the tab. Choose the local clock and mark the first and last mornings away, inclusive. For each date we average midnight through 05:59, skipping incomplete or clock-change windows. A jump compares adjacent whole hours within the same morning. A regular jump can suggest a test but cannot identify a device. A transfer to the bill calculator includes just rounded watts and assumed hours in a fragment. Choose a provider there separately.
+
+Daily lows come from [ECCC GeoMet](https://api.weather.gc.ca/collections/climate-daily?lang=en). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). For each eligible away morning use the closest low within tolerance, with earliest date as tie breaker and reuse allowed. A daily low can occur outside these hours. Unmatched mornings stay in totals and drop out of the paired difference. The sample has 9.57 kWh over 60 hours. At the Ontario example rate of 9.1 cents per kWh that is about 87 cents before taxes and fixed charges.
+
+To add a preset, add its climate ID, name and dated lows in web/away-watts/settings.json. For the November 2026 example [repeat the source query](https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=6158731&datetime=2026-11-01%2F2026-11-30&limit=500&sortby=LOCAL_DATE), check LOCAL_DATE and MIN_TEMPERATURE, and use null for missing and flagged observations. Preserve earlier editions. Set the first and last mornings, clock, threshold and tolerance in the same file. To change the example load edit sample in night.mjs and check the counted rises. The on-demand button sends only station ID and full file date range to ECCC. To verify and publish run the tests and Pages steps below, including tests/browser_smoke.py.
 
 ## Appliance Plate
 

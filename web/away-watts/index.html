@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Away Watts · What ran while you were away? · CoolCode</title>
+<meta name="description" content="Compare up to two years of Green Button or CSV electricity readings. Find recurring overnight jumps and compare your empty home with nights of similar temperature.">
+<link rel="canonical" href="https://coolcode.ca/tariffbench/away-watts/">
+<link rel="stylesheet" href="./night.css"><link rel="icon" href="./night.svg">
+<script type="module" src="./away.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body data-tool-id="tariffbench"><main>
+<nav><a href="../">← Tariff Bench</a><a href="../ontario/">Ontario plans</a><a href="/">CoolCode.ca</a></nav>
+<header><div><p class="flag">NIGHT SHIFT &nbsp; / &nbsp; 00:00 – 06:00</p><h1>Away Watts</h1>
+<p>What kept running while the house was empty?</p></div><div class="sample"><button id="open">Open meter file</button><input type="file" id="file" accept=".xml,.csv,text/csv" hidden><button id="demo">Try example</button></div></header>
+<p><a href="#settings">Change dates, rate or station ↓</a></p>
+<p id="dataset">Opening ten mornings away in Toronto…</p>
+<p class="fine">Green Button XML or <a href="../ontario/sample.csv" download>hourly CSV format</a> · Your meter file stays in this tab. No account or ads. <a href="/about/">How CoolCode works</a></p>
+<noscript>Enable JavaScript to compare readings in this browser.</noscript>
+<div class="layout"><aside id="settings">
+<h2>While you were away</h2>
+<label>Local meter clock<select id="zone"></select></label>
+<div class="pair"><label>First morning<input id="first" type="date"></label><label>Last morning<input id="last" type="date"></label></div>
+<label>Variable cost · ¢/kWh<input type="number" min="0" step=".1" id="rate" value="9.1"></label>
+<p class="fine">Starting example uses the <a href="../ontario/#rates">Ontario off-peak rate</a> effective Nov 1, 2026. Enter your energy rate. No fixed fees or taxes.</p>
+<label>Flag a rise of at least <output id="jump"></output><input id="step" type="range" min="25" max="1000" step="25"></label>
+<hr>
+<label>Match by daily low<select id="place"></select></label>
+<label id="limitBox">Within ± <output id="range"></output><input id="limit" type="range" min="0" max="10" step=".5"></label>
+<details id="lookup"><summary>Use other dates or stations</summary>
+<label>Canadian climate ID<input type="text" id="station" maxlength="7" spellcheck="false"></label>
+<p>Find an ID in <a href="/weatherarchive/" target="_blank" rel="noreferrer">Weather Archive</a>. Loading lows sends the climate ID and full file date range to ECCC. The away selection and readings stay here.</p>
+<button id="fetch">Load daily lows</button></details>
+<p id="weather" class="fine"></p>
+</aside>
+<div><div role="alert" id="warn" hidden></div><section id="results" hidden>
+<div class="meters"><div>Mean draw<strong id="mean"></strong></div><div>Energy away<strong id="energy"></strong></div><div>Energy cost<strong id="cost"></strong></div></div>
+<article><h2 id="headline"></h2><p id="detail"></p>
+<div class="key"><span>● Away</span><span>● Home</span><small>Hourly means · W</small></div>
+<div id="bars" aria-label="Choose an hour to inspect"></div>
+<p id="inspect" aria-live="polite"></p>
+<p id="match"></p><p id="skips" class="fine"></p>
+</article>
+<section class="action"><h2>Try a follow-up</h2><p id="tip"></p>
+<a id="carry" href="../">Model this load →</a> <button id="csv">Save comparison CSV</button></section>
+<details><summary>Check each morning and its comparison</summary>
+<div class="scroll"><table><thead><tr><th>Away</th><th>Low</th><th>Mean W</th><th>Home</th><th>Mean W</th></tr></thead><tbody id="pairs"></tbody></table></div></details>
+</section></div></div>
+<details id="method"><summary>How the comparison works · data and limitations</summary>
+<p>The example uses simulated demand, including a timed 300 W load. Energy is measured only from midnight up to 06:00 on each selected morning. We average complete hourly readings, exclude clock changes and gaps, and treat every unmarked morning as occupied. The file must cover one consumption meter with aligned hourly or sub-hourly data, at most two years and 32 MiB. See <a href="../ontario/#format">accepted formats</a>.</p>
+<p>With weather matching, the closest eligible home morning wins. Ties go to the earliest date. A home morning may be reused. Missing or flagged lows cannot match. The outdoor daily minimum can fall outside the six-hour window. A match cannot establish cause. Without weather matching we compare with all complete home mornings. The totals include all complete away mornings. Home bars and the difference use matched mornings only.</p>
+<p>Saved daily lows for November 2026 from <a id="eccc" href="https://api.weather.gc.ca/collections/climate-daily">ECCC GeoMet</a>, retrieved December 26, 2026. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Optional live records may change. Costs apply one chosen variable rate to all included hours.</p></details>
+<footer>By Jeffrey Dyer · <a href="/topics/make-and-test/">Make &amp; Test</a> · <a href="https://github.com/jsdyer/tariffbench">Code</a> · <a href="/report/?tool=tariffbench">Report a correction</a></footer>
+</main></body></html>

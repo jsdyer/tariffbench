@@ -1,7 +1,7 @@
 {
   "id": "tariffbench",
   "title": "Tariff Bench",
-  "description": "Compare electricity plans and device costs, or see which fridge uses more power and add its rating to a household bill.",
+  "description": "Find power jumps while you were away, compare electricity plans or carry a fridge rating into a household bill.",
   "category": "money",
   "tags": [
     "electricity",
@@ -28,7 +28,12 @@
     "fridge game",
     "appliance comparison",
     "mini fridge",
-    "kWh"
+    "kWh",
+    "Away Watts",
+    "overnight load",
+    "Green Button usage",
+    "empty house",
+    "phantom power"
   ],
   "icon": "wallet",
   "url": "/tariffbench/",
@@ -41,6 +46,10 @@
     "cadence": "Monthly appliance checks; tariffs reviewed manually"
   },
   "use_cases": [
+    {
+      "path": "away-watts/",
+      "title": "Away Watts · What kept running while the house was empty?"
+    },
     {
       "path": "manitoba-hydro-electricity-cost/",
       "title": "Manitoba Hydro residential electricity bill example"

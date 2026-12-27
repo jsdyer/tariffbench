@@ -173,6 +173,26 @@ def main():
                 page.wait_for_function("model => document.querySelector('#devices [data-key=name]')?.value.includes(model)", arg=winner['model'])
                 assert page.input_value('#region') == 'sk'
                 assert page.locator('#devices .device').count() == 1
+                for width in (320,390,1180):
+                    page.set_viewport_size({'width':width,'height':890})
+                    page.goto(base+'away-watts/')
+                    page.wait_for_selector('#results')
+                    assert '300 W' in page.inner_text('#headline')
+                    assert '9.57' in page.inner_text('#energy')
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.locator('#step').fill('350')
+                    assert 'No jump' in page.inner_text('#headline')
+                    page.set_input_files('#file',str(ROOT/'web/ontario/sample.csv'))
+                    page.wait_for_function("document.querySelector('#dataset').textContent.includes('CSV')")
+                    assert page.input_value('#place')=='all'
+                    page.click('#demo')
+                    with page.expect_download() as export:
+                        page.click('#csv')
+                    assert len(export.value.path().read_text().splitlines())==11
+                    page.click('#carry')
+                    page.wait_for_selector('#devices [data-key=watts]')
+                    assert page.input_value('#devices [data-key=watts]')=='300'
+                    assert page.input_value('#devices [data-key=hours]')=='1'
                 assert not errors, errors
                 browser.close()
             print('Browser checks passed: rates, tiers, invalid states, provider switch, custom devices, save/load, JSON/CSV and mobile layout')
