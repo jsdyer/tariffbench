@@ -39,6 +39,9 @@ function render() {
   for (const link of document.querySelectorAll('[data-fridge-game]')) {
     link.href = './applianceplate/?region='+region+'#play';
   }
+  for (const link of document.querySelectorAll('[data-heating]')) {
+    link.hash = 'area=' + region.toUpperCase();
+  }
   const monthly = region !== 'bc';
   $('months-field').hidden = !monthly;
   $('time-card').hidden = monthly;
@@ -213,6 +216,8 @@ async function main() {
     addDevice({name:'Away Watts trial',watts:Number(fragment.get('away')),hours:Number(fragment.get('hours')),quantity:1});
     status('Away Watts trial loaded. Choose your provider and bill period.');
   }else if(location.hash==='#heating'){
+    // Show the requested estimate before the separate device calculator.
+    $('main').prepend($('side-by-side'),$('freshness'));
     try{
       const heating=takeHeating(sessionStorage);
       $('region').value=heating.region;

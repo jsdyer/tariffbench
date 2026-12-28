@@ -1,0 +1,22 @@
+{
+  "id": "heatbench",
+  "title": "Heat Bench",
+  "description": "Compare home heating costs from your annual energy use, fuel prices and heat-pump performance assumptions.",
+  "category": "money",
+  "tags": [
+    "heating",
+    "heat pumps",
+    "energy",
+    "costs",
+    "Canada"
+  ],
+  "icon": "lightbulb",
+  "url": "/heatbench/",
+  "source": "https://github.com/jsdyer/heatbench",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "Local calculations from visitor-entered energy use and prices, with NRCan fuel conversion factors."
+  }
+}

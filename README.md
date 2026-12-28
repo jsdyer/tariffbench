@@ -12,7 +12,14 @@ Open Away Watts. The simulated meter steps up 300 W at 02:00 on all ten away mor
 Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance.
 
 In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks.
+Choose Manitoba and open Heating costs. Compare a full year of fuel use or try the electric baseboard example. Select the bill comparison to see how the heat pump’s electricity use affects your household bill. The spread over the year is even, so a winter bill can be higher.
 <!-- /coolcode:guide -->
+
+## [Heat Bench](https://coolcode.ca/tariffbench/heatbench/)
+
+The [heating calculator](merged/heatbench/README.md) and its [baseboard example](https://coolcode.ca/tariffbench/heatbench/electric-baseboard-heat-pump.html) use local calculations. Update assumptions in `merged/heatbench/config/defaults.json` and check the model tests. The link carries only the selected province in a fragment. Change the example prices to match your bill. The existing one-time transfer sends the province and annual electricity range within the same tab. No scenarios leave the browser. Appliance refresh and rate reviews have separate schedules.
+
+Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 scripts/build.py` at the project root. With Playwright and Chromium installed, run `python3 tests/browser_smoke.py`. Repeat the test commands in `merged/heatbench/`. The parent build publishes only generated site files, including the section under `heatbench/`. Push the reviewed changes to main for the parent Pages workflow. Verify the nested canonical URLs, sitemap and bookmarks from `/heatbench/` after publishing. Retain the `heatbench` section counter and the existing parent scheduler.
 
 ## [Away Watts](https://coolcode.ca/tariffbench/away-watts/)
 

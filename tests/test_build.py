@@ -8,6 +8,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
 
 
+class HeatingSection(unittest.TestCase):
+    def test_heat_bench_and_baseboard_case_keep_their_defaults_and_identity(self):
+        build(ROOT)
+        section = ROOT / "dist/heatbench"
+        saved = ROOT / "merged/heatbench/config/defaults.json"
+        self.assertEqual((section / "defaults.json").read_bytes(), saved.read_bytes())
+        sitemap = (ROOT / "dist/sitemap.xml").read_text()
+        for name in ("index.html", "electric-baseboard-heat-pump.html"):
+            url = "https://coolcode.ca/tariffbench/heatbench/" + name.removesuffix("index.html")
+            body = (section / name).read_text()
+            self.assertIn(f'rel="canonical" href="{url}"', body)
+            self.assertEqual(body.count('data-tool-id="heatbench"'), 1)
+            self.assertEqual(body.count('/assets/tool-metrics.js'), 1)
+            self.assertEqual(sitemap.count(f"<loc>{url}</loc>"), 1)
+
+
 class BuildTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

@@ -99,6 +99,9 @@ The device runs for 24 hours each day. Its 0.060 kW × 24 × 30 adds 43.2 kWh, b
     if on_coolcode:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'ontario/'
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'away-watts/'
+        for page in sorted((stage / 'heatbench').rglob('*.html')):
+            path = page.relative_to(stage).as_posix().removesuffix("index.html")
+            ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + path
         for page in sorted((stage / 'applianceplate').rglob('index.html')):
             url = origin + page.parent.relative_to(stage).as_posix() + '/'
             ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
@@ -106,17 +109,17 @@ The device runs for 24 hours each day. Its 0.060 kW × 24 × 30 adds 43.2 kWh, b
 
 
 
-def build_applianceplate(stage):
+def build_section(stage, section):
     """Build the nested application without copying tests or source into the site."""
-    source = ROOT / "merged" / "applianceplate"
+    source = ROOT / "merged" / section
     subprocess.run([sys.executable, "scripts/build.py"], cwd=source, check=True)
-    target = stage / "applianceplate"
+    target = stage / section
     shutil.copytree(source / "dist", target, ignore=shutil.ignore_patterns(".nojekyll"))
     for page in target.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
-        text = text.replace("https://coolcode.ca/applianceplate/", "https://coolcode.ca/tariffbench/applianceplate/")
-        text = text.replace("https://github.com/jsdyer/applianceplate", "https://github.com/jsdyer/tariffbench/tree/main/merged/applianceplate")
-        text = text.replace("/report/?tool=applianceplate", "/report/?tool=tariffbench")
+        text = text.replace(f"https://coolcode.ca/{section}/", f"https://coolcode.ca/tariffbench/{section}/")
+        text = text.replace(f"https://github.com/jsdyer/{section}", f"https://github.com/jsdyer/tariffbench/tree/main/merged/{section}")
+        text = text.replace(f"/report/?tool={section}", "/report/?tool=tariffbench")
         page.write_text(text, encoding="utf-8")
 
 
@@ -157,7 +160,8 @@ def build(root=ROOT):
         index.write_text(page, encoding="utf-8")
         write_ontario(stage, tool, on_coolcode, reporting)
         if root == ROOT:
-            build_applianceplate(stage)
+            for section in ("applianceplate", "heatbench"):
+                build_section(stage, section)
         write_prairie_examples(stage, tool, on_coolcode)
         (stage / ".nojekyll").touch()
         if output.exists():

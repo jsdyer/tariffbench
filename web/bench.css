@@ -175,7 +175,6 @@ button:hover {background:#e1f1ed}
   #meter-cost {font-size:1.55rem;padding:.15rem .4rem}
   .bench-nav a {font-size:.81rem;min-height:42px;padding:.45rem}
   .bench-nav {display:grid;grid-template-columns:1fr .9fr 1.2fr}
-  .bench-nav a:nth-child(4) {grid-column:1/3}
   .energy-summary {gap:.55rem}
   .plan {padding:.78rem}
   .time-key {grid-template-columns:1fr}

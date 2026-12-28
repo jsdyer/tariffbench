@@ -25,7 +25,7 @@ export function displayComparison(rates,scenario) {
   root.hidden=false;
   const region=$('region').selectedOptions[0].textContent;
   const back=el('a',heat?'Open Heat Bench':'Compare these two labels in Appliance Plate');
-  back.href=heat?'/heatbench/':'/tariffbench/applianceplate/?region='+scenario.region+'#a='+request.ids[0]+'&b='+request.ids[1];
+  back.href=heat?'./heatbench/#area='+scenario.region.toUpperCase():'/tariffbench/applianceplate/?region='+scenario.region+'#a='+request.ids[0]+'&b='+request.ids[1];
   back.referrerPolicy='no-referrer';
   $('estimate-title').textContent='SEPARATE DEVICE ESTIMATE';
   const edit=el('button','Change provider, billing days or household use ↓');
@@ -36,7 +36,7 @@ export function displayComparison(rates,scenario) {
   };
   $('return-comparison').hidden=false;
   $('return-comparison').onclick=()=>{root.focus();root.scrollIntoView({block:'start'});};
-  root.replaceChildren(el('p',heat?'FROM HEAT BENCH':'FROM APPLIANCE PLATE','eyebrow'),
+  root.replaceChildren(el('p',heat?'TARIFF BENCH · FROM HEAT BENCH':'FROM APPLIANCE PLATE','eyebrow'),
     el('h2',heat?'What could the heating electricity add?':'Which fridge costs less to run?'),
     el('p',region+' · '+scenario.days+' days · '+scenario.baseKwh+' kWh of other household use · '+(Number(scenario.taxPercent)?scenario.taxPercent+'% tax adjustment':'before tax')),
     edit);

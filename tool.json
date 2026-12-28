@@ -1,7 +1,7 @@
 {
   "id": "tariffbench",
   "title": "Tariff Bench",
-  "description": "Find power jumps while you were away, compare electricity plans or carry a fridge rating into a household bill.",
+  "description": "See what devices and heat pumps add to your power bill. Compare electricity plans, check fridge ratings or find power jumps while you were away.",
   "category": "money",
   "tags": [
     "electricity",
@@ -33,7 +33,11 @@
     "overnight load",
     "Green Button usage",
     "empty house",
-    "phantom power"
+    "phantom power",
+    "Heat Bench",
+    "heating costs",
+    "heat pumps",
+    "electric baseboards"
   ],
   "icon": "wallet",
   "url": "/tariffbench/",
@@ -42,7 +46,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016.",
+    "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016. Heat Bench uses your inputs and NRCan fuel conversion factors.",
     "cadence": "Monthly appliance checks; tariffs reviewed manually"
   },
   "use_cases": [
@@ -65,6 +69,14 @@
     {
       "path": "applianceplate/",
       "title": "Which fridge costs more? Compare Canadian appliance labels"
+    },
+    {
+      "path": "heatbench/",
+      "title": "Compare home heating costs and heat pumps"
+    },
+    {
+      "path": "heatbench/electric-baseboard-heat-pump.html",
+      "title": "Electric baseboard vs heat pump costs"
     }
   ]
 }

@@ -1,0 +1,46 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Home Heating Cost Calculator · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./hearth.css"><script type="module" src="./app.mjs?v=hearth"></script>{{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to calculator</a><header><a href="../">← Tariff Bench</a><a href="{{SOURCE_URL}}">Source &amp; method</a></header><main id="main"><div class="hero">
+<p class="eyebrow">{{TITLE}} · Canada</p>
+<h1>Home Heating Cost Calculator</h1>
+<p class="intro">Use one year of bills to compare your heating costs with a heat pump or electric resistance.</p>
+<div class="scene" aria-hidden="true"></div>
+</div>
+<nav class="shortcuts" aria-label="Calculator sections">
+<a href="#fuel">Inputs</a>
+<a href="#costs">Costs ↓</a>
+<a href="#next-steps"><span>Bill &amp;&nbsp;</span>Rebates</a>
+<a href="#scenarios">Saved<span>&nbsp;scenarios</span></a>
+</nav>
+<div class="grid calculator">
+<section class="panel entry"><h2>1. Start with your heating use</h2>
+<p class="muted">The initial numbers are editable examples, not local tariffs or a recommendation.</p>
+<form id="inputs"><label for="fuel">Current energy source / measurement</label><select id="fuel"><option value="oil">Heating oil · litres</option><option value="gas">Natural gas · m³</option><option value="propane">Propane · litres</option><option value="electric">Electric resistance · kWh</option><option value="delivered">Known delivered heat · kWh of heat</option></select>
+<small id="review" role="status" hidden>Changing the energy source keeps your figures. Review the units, price and efficiency for the new source.</small>
+<div class="grid"><div><label for="annualUnits">Annual energy use <span id="energy-unit"></span></label><input id="annualUnits" type="number" min="0" max="10000000" step="any" required></div><div><label for="spaceHeatPercent">Used for space heating (%)</label><input id="spaceHeatPercent" type="number" min="0" max="100" step="any" required></div></div><small>Remove water heating, cooking and other uses. Electricity bills usually include more than space heating.</small><div id="furnace"><label for="efficiency">Existing furnace / boiler efficiency (%)</label><input id="efficiency" type="number" min="1" max="100" step="any"></div><small>Use your equipment's seasonal efficiency if known. Resistance heating is treated as 100% at the appliance.</small><div class="grid"><div><label for="fuelPrice">Current cost <span id="price-unit">($ / unit)</span></label><input id="fuelPrice" type="number" min="0" max="100" step="any" required></div><div><label for="electricPrice">Electricity cost ($ / kWh)</label><input id="electricPrice" type="number" min="0" max="10" step="any" required></div></div><small>Use marginal prices including applicable variable delivery charges and taxes. Existing fixed charges are excluded.</small><h2>2. Test a heat-pump range</h2><div class="grid"><div><label for="copLow">Lower seasonal COP</label><input id="copLow" type="number" min=".5" max="8" step=".1" required></div><div><label for="copHigh">Higher seasonal COP</label><input id="copHigh" type="number" min=".5" max="8" step=".1" required></div></div><small>COP is heat delivered per unit of electricity. Use a seasonal estimate for your home and climate, not a warm-day rating.</small><div class="grid"><div><label for="backupPercent">Heat supplied by backup (%)</label><input id="backupPercent" type="number" min="0" max="100" step="any" required></div><div><label for="backup">Backup heat source</label><select id="backup"><option value="electric">Electric resistance</option><option value="existing">Existing heating system</option></select></div></div><details><summary>Installation, maintenance and weather adjustment</summary><label for="installationCost">Net installation cost ($)</label><input id="installationCost" type="number" min="0" max="1000000" step="any"><small>Enter your quote minus confirmed incentives. This calculator does not determine rebate eligibility.</small><label for="maintenanceDifference">Additional annual maintenance ($)</label><input id="maintenanceDifference" type="number" min="-10000" max="10000" step="any"><small>Negative values mean lower maintenance than your current system.</small><label for="weatherFactor">Weather adjustment multiplier</label><input id="weatherFactor" type="number" min=".1" max="3" step=".01"><small>1 keeps your recorded year. If you have heating degree days, use normal-year HDD ÷ bill-year HDD. This simple scaling does not model individual cold snaps.</small></details>
+</form>
+<a href="#costs" class="view-cost">View operating costs ↓</a>
+<p class="task-links" data-task-links><a href="#fuel">Compare heating costs</a><a href="./electric-baseboard-heat-pump.html">Electric Baseboard vs Heat Pump Cost Calculator</a></p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>
+</section><section class="panel accent" id="costs" tabindex="-1" aria-labelledby="result-title"><div class="heading"><h2 id="result-title">Operating costs</h2><a href="#fuel">Edit use ↑</a></div>
+<div class="periods" role="group" aria-label="Show operating costs by period">
+<button type="button" id="annual" aria-pressed="true">Yearly</button>
+<button type="button" id="monthly" aria-pressed="false">Monthly average</button>
+</div>
+<div id="cost-chart" hidden>
+<div id="cost-bars"></div>
+<p id="basis"></p>
+</div><div id="results" aria-live="polite"></div><p id="error" role="alert" hidden></p></section><section class="panel" id="next-steps">
+<h2>Check the bill and rebates</h2>
+<p id="power-use"></p>
+<label for="area">Province or territory</label>
+<select id="area"><option value="">Choose an area</option><option value="AB">Alberta</option>
+<option value="BC">British Columbia</option><option value="MB">Manitoba</option>
+<option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option>
+<option value="NT">Northwest Territories</option><option value="NS">Nova Scotia</option>
+<option value="NU">Nunavut</option><option value="ON">Ontario</option>
+<option value="PE">Prince Edward Island</option><option value="QC">Quebec</option>
+<option value="SK">Saskatchewan</option><option value="YT">Yukon</option></select>
+<p><a id="rebates" referrerpolicy="no-referrer" hidden>Check heat-pump programs in Rebate Routes →</a></p>
+<button type="button" id="check-power" disabled>Price this electricity in Tariff Bench →</button>
+<p id="next-note" role="status" class="muted"></p>
+<small>Check the provider and preapproval rules before spending. Only subtract incentives you’ve confirmed.</small>
+</section><section class="panel" id="scenarios"><h2>Keep a comparison</h2><label for="scenarioName">Scenario name</label><input id="scenarioName" maxlength="80" placeholder="e.g. Halifax oil boiler"><div class="actions"><button id="save">Save in this browser</button><button id="export" class="secondary">Export annual CSV</button><button id="reset" class="secondary">Reset examples</button></div><div id="saved" class="list"></div><p id="status" role="status" class="status"></p></section></div><div class="notice">Operating-cost scenarios are not a heat-loss calculation or equipment sizing advice. Climate, controls, distribution losses, defrost cycles and installation quality affect results. Simple payback excludes financing, price changes, equipment life and resale value.</div><section class="panel"><h2>How the calculation works</h2><p>Delivered heat = annual units × fuel energy × space-heating share × efficiency × weather adjustment. Heat-pump electricity = its share of delivered heat ÷ seasonal COP. Backup and maintenance are then added.</p><p>Fuel energy factors: oil 10.61 kWh/L; natural gas 10.36 kWh/m³; propane 7.03 kWh/L. These are NRCan reference factors; actual fuel properties vary.</p><p><a href="https://publications.gc.ca/collections/collection_2021/rncan-nrcan/M154-138-2020-eng.pdf">NRCan sizing guide, Table 8</a> · <a href="https://natural-resources.canada.ca/energy-efficiency/energy-star/heating-cooling-heat-pump">How heat-pump performance changes</a> · <a href="https://coolcode.ca/tariffbench/">Compare electricity tariffs</a></p><p class="muted">Inputs and saved scenarios stay on this device. The standard CoolCode visit counter receives the tool ID, not your bills or scenarios. Reference factors reviewed 26 November 2026 UTC.</p></section></main><footer><span>Heat Bench · Canadian dollars</span>{{ISSUE_LINK}}</footer></body></html>

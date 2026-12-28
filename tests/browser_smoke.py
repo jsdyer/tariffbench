@@ -193,6 +193,23 @@ def main():
                     page.wait_for_selector('#devices [data-key=watts]')
                     assert page.input_value('#devices [data-key=watts]')=='300'
                     assert page.input_value('#devices [data-key=hours]')=='1'
+                page.set_viewport_size({'width':390, 'height':844})
+                page.goto(base + '?region=mb')
+                page.wait_for_selector('[data-heating][href$="#area=MB"]')
+                page.locator('.heating-example a').press('Enter')
+                page.wait_for_function("document.querySelector('#annualUnits').value==='12000'")
+                assert page.input_value('#area') == 'MB'
+                assert page.get_attribute('body', 'data-tool-id') == 'heatbench'
+                page.fill('#annualUnits', '13000')
+                page.locator('#check-power').press('Enter')
+                page.wait_for_selector('#side-by-side article')
+                assert page.locator('#side-by-side article').first.bounding_box()['y'] < 844
+                assert page.input_value('#region') == 'mb'
+                assert page.url == base and '13000' not in page.url
+                assert page.get_attribute('#side-by-side a','href') == './heatbench/#area=MB'
+                page.click('#side-by-side a')
+                page.wait_for_function("document.querySelector('#area').value==='MB'")
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors, errors
                 browser.close()
             print('Browser checks passed: rates, tiers, invalid states, provider switch, custom devices, save/load, JSON/CSV and mobile layout')

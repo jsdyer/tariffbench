@@ -69,6 +69,12 @@ jobs:
       - name: Check Appliance Plate with its local backup
         working-directory: merged/applianceplate
         run: CHROMIUM_PATH="$(command -v google-chrome)" python3 tests/browser_smoke.py
+      - name: Check Heat Bench data and browser behaviour
+        working-directory: merged/heatbench
+        run: |
+          node --test tests/*.test.mjs
+          python3 -m unittest discover -s tests -v
+          CHROMIUM_PATH="$(command -v google-chrome)" python3 tests/browser_smoke.py
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v7
