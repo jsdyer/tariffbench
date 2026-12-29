@@ -191,4 +191,9 @@ document.querySelector('.mast a[href="#hydro-rates"]').addEventListener('click',
   $('hydro-rates').scrollIntoView();
 });
 window.addEventListener('hashchange',()=>{if(location.hash.includes('=')) restore();});
+// The static bill is readable before the module arrives. Enable inputs only once their handlers are bound.
+for (const input of document.querySelectorAll('#hydro-history [data-pending]')) {
+  input.disabled = false;
+  input.removeAttribute('data-pending');
+}
 restore();

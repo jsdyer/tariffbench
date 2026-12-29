@@ -3,6 +3,13 @@
 
 def check_hydro(page, base, screenshots):
     url = base + 'bc-hydro-history/'
+    # A slow or unavailable module must not expose responsive-looking presets that ignore taps.
+    page.route("**/history.mjs*", lambda route: route.abort())
+    page.goto(url)
+    assert page.is_disabled('[data-years="1994,2003"]')
+    assert page.is_disabled('#unit')
+    assert page.inner_text('#first') == '$16.25'
+    page.unroute("**/history.mjs*")
     page.goto(base)
     page.locator('.history-link').press('Enter')
     page.wait_for_url(url)

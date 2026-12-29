@@ -9,7 +9,7 @@
   <link rel="icon" href="./bolt.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./history.css">
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-  <script type="module" src="./history.mjs"></script>
+  <script type="module" src="./history.mjs?v=e9ac03e7056d5509"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Dataset","name":"BC Hydro residential electricity bills and rates in Zone 1","description":"Historical monthly examples at 1,000 kWh from 1962 to 2013, and residential tariff entries for 1958 to 2013, transcribed from BC Hydro records supplied in July 2013.","creator":{"@type":"Organization","name":"BC Hydro"},"url":"https://coolcode.ca/tariffbench/bc-hydro-history/","temporalCoverage":"1958-07-24/2013-04-01","distribution":[{"@type":"DataDownload","name":"Monthly examples by year","encodingFormat":"text/csv","contentUrl":"https://coolcode.ca/tariffbench/bc-hydro-history/bills.csv"},{"@type":"DataDownload","name":"Residential Rate 1101 Zone I","encodingFormat":"text/csv","contentUrl":"https://coolcode.ca/tariffbench/bc-hydro-history/rates.csv"}]}
   </script>
@@ -30,19 +30,19 @@
       <div class="totals">
         <div class="pair">
           <div><label for="from">From</label>
-            <select id="from" aria-label="First bill year"><option>1962</option></select>
+            <select disabled data-pending id="from" aria-label="First bill year"><option>1962</option></select>
             <strong id="first">$16.25</strong>
           </div>
           <div><label for="to">To</label>
-            <select id="to" aria-label="Second bill year"><option>2013</option></select>
+            <select disabled data-pending id="to" aria-label="Second bill year"><option>2013</option></select>
             <strong id="second">$89.08</strong>
           </div>
         </div>
         <p class="change" id="change" role="status">$72.83 more a month · 5.48× the starting bill</p>
         <div class="presets" aria-label="Quick comparisons">
-          <button data-years="1994,2003">Ten-year freeze</button>
-          <button data-years="2007,2008">2008 dip</button>
-          <button data-years="1962,2013">Full span</button>
+          <button disabled data-pending data-years="1994,2003">Ten-year freeze</button>
+          <button disabled data-pending data-years="2007,2008">2008 dip</button>
+          <button disabled data-pending data-years="1962,2013">Full span</button>
         </div>
       </div>
       <figure>
@@ -52,8 +52,8 @@
     </div>
     <p class="fact" id="story">The bill held at <strong>$61.16</strong> for ten straight years. BC Hydro confirmed a rate freeze in the 1990s.</p>
     <div class="actions">
-      <button data-share="bills">Copy comparison link</button>
-      <button data-jump="records">Check the numbers ↓</button>
+      <button disabled data-pending data-share="bills">Copy comparison link</button>
+      <button disabled data-pending data-jump="records">Check the numbers ↓</button>
       <a href="./bills.csv" download>Bill CSV</a>
     </div>
     <p class="scope">BC Hydro used 1,000 kWh as typical monthly use in 2013. Earlier household use was unavailable. The example holds consumption steady and leaves inflation unadjusted.</p>
@@ -68,17 +68,17 @@
     <h2 id="rate-heading">Which kWh cost less?</h2>
     <p>In 1958 the price fell twice, then rose again. Pick a rate and see what the next block cost.</p>
     <div class="presets">
-      <button data-rate="1958-07-24" data-unit="296">1958 · Four prices</button>
-      <button data-rate="1994-04-01-rollback" data-unit="296">1994 · Flat price</button>
-      <button data-rate="2008-10-01-final" data-unit="1351">2008 · Higher second tier</button>
+      <button disabled data-pending data-rate="1958-07-24" data-unit="296">1958 · Four prices</button>
+      <button disabled data-pending data-rate="1994-04-01-rollback" data-unit="296">1994 · Flat price</button>
+      <button disabled data-pending data-rate="2008-10-01-final" data-unit="1351">2008 · Higher second tier</button>
     </div>
     <div class="rates">
       <div>
         <label for="rate">Effective date and revision</label>
-        <select id="rate"><option>24 July 1958</option></select>
+        <select disabled data-pending id="rate"><option>24 July 1958</option></select>
         <p id="period">Monthly billing · The first entry predates today’s structure.</p>
         <label for="unit">Which kWh in this period?</label>
-        <input id="unit" type="number" min="1" step="1" inputmode="numeric" value="296">
+        <input disabled data-pending id="unit" type="number" min="1" step="1" inputmode="numeric" value="296">
         <p class="unit-price" role="status" id="unit-price">0.9¢ for kWh no. 296</p>
         <p class="fine">Energy price for that one kWh. Fixed charges, minimums, riders and taxes are separate.</p>
       </div>
@@ -90,8 +90,8 @@
       </div>
     </div>
     <div class="actions">
-      <button data-share="rates">Copy rate link</button>
-      <button data-jump="sources">Check rate entry ↓</button>
+      <button disabled data-pending data-share="rates">Copy rate link</button>
+      <button disabled data-pending data-jump="sources">Check rate entry ↓</button>
       <a href="./rates.csv" download>Rates CSV</a>
     </div>
     <p class="fine">The billing period changed from one month to two on June 4, 1969. From April 2008 the basic charge is daily, even where energy blocks span two months.</p>
