@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare monthly BC Hydro bills for 1,000 kWh from 1962 to 2013. See the ten-year rate freeze and explore residential Zone 1 prices back to July 1958.">
+  <title>BC Hydro bill history, 1958–2013 · Tariff Bench</title>
+  <link rel="canonical" href="https://coolcode.ca/tariffbench/bc-hydro-history/">
+  <link rel="icon" href="./bolt.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./history.css">
+  <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+  <script type="module" src="./history.mjs"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Dataset","name":"BC Hydro residential electricity bills and rates in Zone 1","description":"Historical monthly examples at 1,000 kWh from 1962 to 2013, and residential tariff entries for 1958 to 2013, transcribed from BC Hydro records supplied in July 2013.","creator":{"@type":"Organization","name":"BC Hydro"},"url":"https://coolcode.ca/tariffbench/bc-hydro-history/","temporalCoverage":"1958-07-24/2013-04-01","distribution":[{"@type":"DataDownload","name":"Monthly examples by year","encodingFormat":"text/csv","contentUrl":"https://coolcode.ca/tariffbench/bc-hydro-history/bills.csv"},{"@type":"DataDownload","name":"Residential Rate 1101 Zone I","encodingFormat":"text/csv","contentUrl":"https://coolcode.ca/tariffbench/bc-hydro-history/rates.csv"}]}
+  </script>
+</head>
+<body data-tool-id="tariffbench">
+<a class="skip" href="#hydro-history">Skip to comparison</a>
+<main id="hydro-history" data-no-coolcode-discovery>
+  <header class="mast">
+    <a href="../">← Tariff Bench</a>
+    <span>BC Hydro history</span>
+    <a href="#hydro-rates">Explore rates ↓</a>
+  </header>
+  <section class="board" aria-labelledby="title">
+    <div class="kicker">Rate Zone 1 · 1962–2013</div>
+    <h1 id="title"><span>BC Hydro</span>What did 1,000 kWh cost?</h1>
+    <p>Monthly bill in Canadian dollars of the time, before tax.</p>
+    <div class="panel">
+      <div class="totals">
+        <div class="pair">
+          <div><label for="from">From</label>
+            <select id="from" aria-label="First bill year"><option>1962</option></select>
+            <strong id="first">$16.25</strong>
+          </div>
+          <div><label for="to">To</label>
+            <select id="to" aria-label="Second bill year"><option>2013</option></select>
+            <strong id="second">$89.08</strong>
+          </div>
+        </div>
+        <p class="change" id="change" role="status">$72.83 more a month · 5.48× the starting bill</p>
+        <div class="presets" aria-label="Quick comparisons">
+          <button data-years="1994,2003">Ten-year freeze</button>
+          <button data-years="2007,2008">2008 dip</button>
+          <button data-years="1962,2013">Full span</button>
+        </div>
+      </div>
+      <figure>
+        <svg id="chart" role="img" aria-label="Monthly bills by year. Select either year above for exact values."></svg>
+        <figcaption>Tap to set the second year. <span>Shading marks 1994–2003.</span></figcaption>
+      </figure>
+    </div>
+    <p class="fact" id="story">The bill held at <strong>$61.16</strong> for ten straight years. BC Hydro confirmed a rate freeze in the 1990s.</p>
+    <div class="actions">
+      <button data-share="bills">Copy comparison link</button>
+      <button data-jump="records">Check the numbers ↓</button>
+      <a href="./bills.csv" download>Bill CSV</a>
+    </div>
+    <p class="scope">BC Hydro used 1,000 kWh as typical monthly use in 2013. Earlier household use was unavailable. The example holds consumption steady and leaves inflation unadjusted.</p>
+  </section>
+  <div class="limits">
+    <p><b>Where this applies</b> · BC Hydro’s residential service area, excluding isolated communities on Vancouver Island and the North Coast. The archive ends in 2013.</p>
+    <p>Free · No account or ads. Selections stay in this browser unless you share the link.</p>
+  </div>
+  <noscript><p>Enable JavaScript for comparisons, or download the <a href="./bills.csv">bill examples</a> and <a href="./rates.csv">rate entries</a>.</p></noscript>
+  <section id="hydro-rates" class="paper" tabindex="-1" aria-labelledby="rate-heading">
+    <div class="kicker">Residential rate 1101 · 1958–2013</div>
+    <h2 id="rate-heading">Which kWh cost less?</h2>
+    <p>In 1958 the price fell twice, then rose again. Pick a rate and see what the next block cost.</p>
+    <div class="presets">
+      <button data-rate="1958-07-24" data-unit="296">1958 · Four prices</button>
+      <button data-rate="1994-04-01-rollback" data-unit="296">1994 · Flat price</button>
+      <button data-rate="2008-10-01-final" data-unit="1351">2008 · Higher second tier</button>
+    </div>
+    <div class="rates">
+      <div>
+        <label for="rate">Effective date and revision</label>
+        <select id="rate"><option>24 July 1958</option></select>
+        <p id="period">Monthly billing · The first entry predates today’s structure.</p>
+        <label for="unit">Which kWh in this period?</label>
+        <input id="unit" type="number" min="1" step="1" inputmode="numeric" value="296">
+        <p class="unit-price" role="status" id="unit-price">0.9¢ for kWh no. 296</p>
+        <p class="fine">Energy price for that one kWh. Fixed charges, minimums, riders and taxes are separate.</p>
+      </div>
+      <div>
+        <div class="rate-title"><b>Energy blocks</b><span>Tap to try each</span></div>
+        <div id="blocks"></div>
+        <p id="fees">Minimum of $0.50 per month.</p>
+        <p id="note" class="fine"></p>
+      </div>
+    </div>
+    <div class="actions">
+      <button data-share="rates">Copy rate link</button>
+      <button data-jump="sources">Check rate entry ↓</button>
+      <a href="./rates.csv" download>Rates CSV</a>
+    </div>
+    <p class="fine">The billing period changed from one month to two on June 4, 1969. From April 2008 the basic charge is daily, even where energy blocks span two months.</p>
+  </section>
+  <section class="paper sources" id="records" tabindex="-1">
+    <div class="kicker">Source records</div>
+    <h2>Read the bill behind the line</h2>
+    <p>BC Hydro’s Regulatory and Rates Group supplied both series on July 3, 2013. The links here open local transcriptions of the historical figures.</p>
+    <h3>Monthly example · <a href="./bills.csv">bills.csv</a></h3>
+    <p id="evidence">The workbook’s Sheet1, rows 2 and 53, gives $16.25 and $89.0792175 for the two years. The monthly difference rounds to $72.83.</p>
+    <details>
+      <summary>See all 52 bill examples</summary>
+      <table>
+        <caption>1,000 kWh a month · nominal CAD before taxes</caption>
+        <thead><tr><th>Year</th><th>Monthly bill</th><th>Sheet1 row</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </details>
+    <div id="sources" tabindex="-1">
+      <h3>Rate history · <a href="./rates.csv">rates.csv</a></h3>
+      <p><cite>Electric Service – Residential Service (Rate 1101) Zone I, Rate History</cite>, April 2013 edition. The first entry predates today’s BC Hydro structure. Some dates have interim and revised prices. The last entry is interim.</p>
+      <p id="entry">July 24, 1958 · Row 2. The first 70 kWh, next 225 and next 500 give breakpoints at 70, 295 and 795 kWh.</p>
+    </div>
+    <details>
+      <summary>How to reproduce the figures</summary>
+      <p>Sheet1 columns A and B give the year and monthly example. Subtract the first amount from the second for the change. Divide the change by the first amount for the percentage. Divide the second amount by the first for the multiple. Round only at display time.</p>
+      <p>Read the tariff from left to right. Each endpoint includes that kWh. Multiply the matching price in dollars by 100 to get cents. The first unit beyond the final endpoint uses the remaining price. Empty entries mean the source lists no value in that column.</p>
+      <p>The tariff and workbook are separate records. For example, the 1962 energy blocks alone add to $15.25 for 1,000 kWh. The tariff lists a $1 minimum, and the workbook gives $16.25. It does not document how it treated the minimum. We keep the supplied bills intact.</p>
+      <p>For context, see <a href="https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/tariff-filings/electric-tariff/bchydro-electric-tariff.pdf">BC Hydro’s current tariff</a>. The live document can change and is separate from this archive.</p>
+    </details>
+  </section>
+  <nav class="trail" aria-label="Historical data trail">
+    <div class="kicker">Explore more history</div>
+    <a href="/marketshadows/robintrack/">Next · Follow stock popularity in Robintrack →</a>
+    <a href="/telecompulse/long-distance/">Compare old long-distance calling costs →</a>
+    <a href="../">Return to the electricity calculator →</a>
+  </nav>
+  <footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/tariffbench">Source code</a> · <a href="https://coolcode.ca/report/?tool=tariffbench">Report an issue</a></footer>
+</main>
+<script type="application/json" id="archive">{{HYDRO_DATA}}</script>
+</body>
+</html>

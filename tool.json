@@ -37,7 +37,11 @@
     "Heat Bench",
     "heating costs",
     "heat pumps",
-    "electric baseboards"
+    "electric baseboards",
+    "BC Hydro",
+    "historic electricity rates",
+    "Rate Zone 1",
+    "electricity rate freeze"
   ],
   "icon": "wallet",
   "url": "/tariffbench/",
@@ -46,10 +50,14 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016. Heat Bench uses your inputs and NRCan fuel conversion factors.",
+    "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016. Heat Bench uses your inputs and NRCan fuel conversion factors. BC Hydro’s historical examples cover 1962–2013, with Zone 1 tariffs back to 1958.",
     "cadence": "Monthly appliance checks; tariffs reviewed manually"
   },
   "use_cases": [
+    {
+      "path": "bc-hydro-history/",
+      "title": "How much did BC Hydro charge for 1,000 kWh from 1962 to 2013?"
+    },
     {
       "path": "away-watts/",
       "title": "Away Watts · What kept running while the house was empty?"

@@ -9,6 +9,7 @@ import tempfile
 import threading
 from playwright.sync_api import sync_playwright
 from browser_ontario import check_ontario
+from browser_hydro import check_hydro
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -210,6 +211,7 @@ def main():
                 page.click('#side-by-side a')
                 page.wait_for_function("document.querySelector('#area').value==='MB'")
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                check_hydro(page, base, screenshots)
                 assert not errors, errors
                 browser.close()
             print('Browser checks passed: rates, tiers, invalid states, provider switch, custom devices, save/load, JSON/CSV and mobile layout')

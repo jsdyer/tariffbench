@@ -204,3 +204,15 @@ button:hover {background:#e1f1ed}
 .on-strip span{display:block;color:#d7ebf8;font-size:.92rem}
 .on-strip a{background:#ffd477;color:#102940;padding:.65em .9em;font-weight:700;border-radius:.45rem}
 @media print{.on-strip{display:none}}
+
+.bench-nav a.history-link {color:#ffda88}
+.history-strip {
+  display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; align-items:center;
+  background:#142b50; color:#fff; padding:.9rem 1.1rem; text-decoration:none;
+}
+.history-strip b {color:#ffd376; font:700 1.7rem/1.1 var(--mono)}
+.history-strip span:first-of-type {font-size:.93rem; flex:1 1 25rem}
+.history-strip span:last-of-type {color:#ffd376;font-weight:700;text-decoration:underline}
+.history-strip:hover {background:#1f4073;color:white}
+@media(max-width:540px) {.bench-nav .history-link {grid-column:1 / -1}}
+@media print {.history-strip {display:none}}

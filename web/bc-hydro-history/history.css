@@ -1,0 +1,111 @@
+:root {
+  --ink:#132c4d; --navy:#112746; --gold:#ffda81; --blue:#07528d;
+  --rule:#b6c7d8; --muted:#465d76; --mono:ui-monospace,Consolas,monospace;
+  font:100%/1.45 system-ui,sans-serif; background:#e9eff4; color:var(--ink);
+}
+body {margin:0}
+.skip {position:absolute;top:-100px;background:#fff;padding:1rem}
+.skip:focus {top:1rem;z-index:100}
+#hydro-history {max-width:66rem;width:94%;margin:auto;padding-bottom:2rem;font-variant-numeric:tabular-nums}
+#hydro-history *, #hydro-history {box-sizing:border-box;min-width:0}
+#hydro-history [tabindex], #hydro-history section {scroll-margin-top:5rem}
+#hydro-history a {color:var(--blue);font-weight:650;text-underline-offset:.2em}
+#hydro-history :focus-visible {outline:3px solid #cd4612;outline-offset:3px}
+#hydro-history .board :focus-visible {outline-color:#b3edff}
+.mast, .rate-title, .actions, .presets {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.mast, .rate-title {justify-content:space-between}
+.mast {padding:.88rem 0;font-size:.94rem}
+.mast span {font-weight:780}
+#hydro-history h1 span {display:none}
+#hydro-history h1, #hydro-history h2 {line-height:1.06;margin:.35rem 0 .6rem;letter-spacing:-.04em}
+#hydro-history h1 {font-size:clamp(1.8rem,4.4vw,3.4rem);color:white}
+#hydro-history h2 {font-size:clamp(1.55rem,3.7vw,2.3rem)}
+#hydro-history p {margin:.45rem 0}
+.kicker {font:700 .79rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.board, .paper, .trail {
+  padding:clamp(1rem,3.8vw,2.45rem);border-radius:1rem;
+  border:1px solid var(--rule);background:#fff;
+}
+.board {background:radial-gradient(circle at 95% 0%,#204371,transparent 65%),var(--navy);color:#e8f2fc;border:0;border-top:5px solid var(--gold)}
+.board .kicker {color:var(--gold)}
+.panel,.rates {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(1rem,3vw,2.2rem);margin:1.35rem 0 1rem}
+.panel {align-items:center}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#hydro-history label {display:block;font-weight:700;font-size:.93rem;margin-bottom:.25rem}
+.pair div:first-child {color:#81ebff}
+.pair div:last-child {color:var(--gold)}
+#hydro-history button, #hydro-history input, #hydro-history select {
+  font:inherit;min-height:44px;line-height:1.15;border:1px solid #748da6;
+  border-radius:.45rem;color:var(--ink);background:white;padding:.52rem .7rem;
+}
+#hydro-history button, #hydro-history select, #hydro-history summary {cursor:pointer}
+#hydro-history button {font-weight:675;font-size:.91rem}
+#hydro-history select, #hydro-history input {width:100%;font-weight:670;font-size:1rem}
+#hydro-history .pair select {background:#213e66;color:white;border-color:#8baacb;font:700 1.16rem var(--mono)}
+.pair strong {display:block;font-size:clamp(1.85rem,3.7vw,2.85rem);line-height:1.3;letter-spacing:-.04em;margin-top:.2rem}
+#hydro-history .change {font-weight:680;font-size:1.04rem;min-height:2.9em;margin:.15rem 0 .78rem}
+#hydro-history .board button {background:#1b395f;color:white;border-color:#809dbc}
+#hydro-history button:hover {box-shadow:0 0 0 2px #6795bd}
+#hydro-history .board button[aria-pressed=true] {background:var(--gold);color:var(--navy);border-color:transparent}
+#hydro-history .board .actions button, #hydro-history .actions button {
+  background:none; color:inherit; padding:0; border:0; font-weight:650;
+  text-decoration:underline;text-underline-offset:.2em;
+}
+#hydro-history .actions {gap:0 1.35rem;font-size:.91rem}
+#hydro-history .actions button:hover {box-shadow:none;text-decoration-thickness:2px}
+#hydro-history .actions button:disabled {opacity:.5;cursor:not-allowed}
+#hydro-history .actions a {color:inherit;display:flex;align-items:center;min-height:44px}
+#hydro-history figure {margin:0}
+#chart {display:block;width:100%;height:clamp(12rem,20vw,15.2rem);cursor:crosshair;overflow:visible}
+#chart text {font:550 12px var(--mono);fill:#dbe9f7}
+#chart .freeze {font-weight:800;fill:white}
+#hydro-history figcaption {font-size:.85rem;color:#cbdef0;line-height:1.4;margin-top:.45rem}
+#hydro-history .fact {color:#fff4d6;border-left:.22rem solid var(--gold);padding-left:.8rem;font-weight:650}
+.scope,.limits,.fine,#period {font-size:.9rem}
+#hydro-history .scope {margin-bottom:0; color:#c5daed}
+.limits {padding:.55rem .8rem;color:#3e546b}
+#hydro-history .paper {margin-top:.75rem}
+.paper .presets {margin:1rem 0}
+#hydro-history .paper .presets button[aria-pressed=true] {background:var(--navy);color:white}
+.rates {grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-top:1px solid var(--rule);padding-top:1rem}
+.rates label[for="unit"] {margin-top:1rem!important}
+#hydro-history #unit {max-width:12rem}
+#hydro-history .unit-price {color:#083875;font-weight:760;font-size:1.35rem;line-height:1.25;overflow-wrap:anywhere}
+#unit[aria-invalid=true] {border-color:#a63805}
+#hydro-history #unit[aria-invalid=true] + .unit-price {color:#9b3008}
+.fine,#period,.rate-title span {color:var(--muted)}
+.rate-title span {font-size:.87rem}
+#blocks {display:grid;gap:.42rem;margin:.54rem 0}
+#hydro-history #blocks button {display:flex;align-items:center;justify-content:space-between;gap:.3rem;
+  background:linear-gradient(to right,#dbeaf7 var(--len),#f6f9fb var(--len));border-color:#c0d0e1}
+#hydro-history #blocks button[aria-pressed=true] {
+  background:linear-gradient(to right,#ffd06c var(--len),#fff1cb var(--len));border:2px solid #a36206;
+}
+#blocks b {font-family:var(--mono);font-size:1.1rem}
+#hydro-history details {padding:.7rem 0;border-block:1px solid var(--rule);margin-top:1rem}
+#hydro-history summary {font-weight:700;color:var(--blue);padding:.35rem 0}
+#hydro-history table {width:100%;max-width:36rem;border-collapse:collapse;font-size:.91rem;text-align:right}
+#hydro-history caption {text-align:left;margin:.9rem 0}
+#hydro-history td, #hydro-history th {padding:.38rem;border-bottom:1px solid var(--rule)}
+#rows tr.selected {background:#ffecbb;font-weight:700}
+.trail {display:grid;gap:1rem;margin-top:.8rem;background:#d8e5f0}
+#hydro-history footer {padding:1rem 0;font-size:.9rem}
+@media(max-width:48rem){
+  .panel,.rates {grid-template-columns:1fr;gap:.85rem;margin-top:.8rem}
+  #chart {height:11rem}
+  #hydro-history .change {min-height:auto;margin:0 0 .8rem;font-size:.98rem}
+  #hydro-history .presets {gap:.35rem}
+  #hydro-history .presets button {font-size:.86rem;padding:.48rem .54rem}
+  #hydro-history .kicker {font-size:.71rem}
+  #hydro-history .fact {font-size:.94rem}
+  #hydro-history .actions {gap:0 1rem}
+}
+@media(max-width:29rem) {
+  .mast span {display:none}
+  .mast {font-size:.88rem}
+  #hydro-history h1 span {font-size:.64em;display:block;letter-spacing:0;line-height:1.35;color:#9ee7f5}
+  #hydro-history figcaption {font-size:.79rem}
+  #hydro-history .board {padding:.86rem}
+  #hydro-history .board .presets button {flex:auto;padding-inline:.35rem;font-size:.8rem}
+  #hydro-history .actions {gap:0 .9rem}
+}

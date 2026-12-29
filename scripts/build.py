@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 
 from search_metadata import add_search_metadata
 from ontario import write_ontario
+from hydro_history import write_history
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -99,6 +100,7 @@ The device runs for 24 hours each day. Its 0.060 kW × 24 × 30 adds 43.2 kWh, b
     if on_coolcode:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'ontario/'
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'away-watts/'
+        ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + 'bc-hydro-history/'
         for page in sorted((stage / 'heatbench').rglob('*.html')):
             path = page.relative_to(stage).as_posix().removesuffix("index.html")
             ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = origin + path
@@ -159,6 +161,7 @@ def build(root=ROOT):
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
         write_ontario(stage, tool, on_coolcode, reporting)
+        write_history(stage)
         if root == ROOT:
             for section in ("applianceplate", "heatbench"):
                 build_section(stage, section)
